@@ -12,7 +12,7 @@
 - **性能**：Roofline、算术强度、带宽/算力受限、访存连续性、延迟隐藏、AI Core/带宽利用率、量化、瓶颈分析。
 - **规格总表**：[芯片规格总表](source/npu-glossary/specs.md)，集中维护 310/310P/910A/910B/910C/950PR/950DT/960/970/980 的关键参数和出处。
 
-当前 59 个内容页；尚未完成的词条统一放在 [roadmap](source/npu-glossary/roadmap.md)，不挂进导航。
+当前 69 个内容页（硬件 25 / 软件 13 / 主机 13 / 性能 18）；本阶段 roadmap 已清空，后续增补按 issue 驱动。
 
 ## 快速开始
 
@@ -54,7 +54,7 @@ npu-glossary/
 
 结构、问句标题、正文互链、每章配图和“超文本术语表”的组织方式参考 [gpu-glossary](https://github.com/modal-labs/gpu-glossary) 与 [gpu-glossary-zh](https://github.com/miter6/gpu-glossary-zh)（MIT）。差异是有意保留的：
 
-- 上游 79 篇、平均 418 汉字、词条内不设 H2；本词典 45 篇、每篇 3–5 个 H2，便于中文技术读者按节跳读。
+- 上游 79 篇、平均 418 汉字、词条内不设 H2；本词典 69 篇、每篇 3–5 个 H2，便于中文技术读者按节跳读。
 - 上游按 CUDA 的概念树展开；本词典按昇腾的 AIC/AIV、MTE、L0/L1/UB 和 CANN 工具链展开，不把 Warp/Occupancy 等 GPU 概念硬套到 910B 上。
 - 每篇尽量保留一个“下一跳 + 一条官方链接”，但数字仍集中在 `specs.md`，避免多处维护。
 

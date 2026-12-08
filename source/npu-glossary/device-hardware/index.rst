@@ -1,7 +1,7 @@
 设备硬件
 ========
 
-这些词条介绍昇腾 NPU 的物理组成：计算单元、搬运引擎、片上存储、片外内存和芯片级互联。所有容量/算力数字以 [芯片规格总表](/npu-glossary/specs) 为准。
+这些词条介绍昇腾 NPU 的物理组成：计算单元、搬运引擎、片上存储、片外内存、芯片级互联与自研 HBM。所有容量/算力数字以 [芯片规格总表](/npu-glossary/specs) 为准。
 
 .. toctree::
    :maxdepth: 2
@@ -23,6 +23,7 @@
    L2 Buffer <l2-buffer.md>
    统一缓冲区 (UB) <unified-buffer.md>
    HBM 高带宽内存 <hbm.md>
+   HiBL / HiZQ <hibl-hizq.md>
    BIU 总线接口单元 <bus-interface-unit.md>
    HCCS 片间互联 <hccs.md>
    UnifiedBus（灵衢） <unifiedbus.md>

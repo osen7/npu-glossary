@@ -1,7 +1,7 @@
 设备软件
 ========
 
-这些词条介绍昇腾设备侧的编程模型、算子开发方式和运行时概念：从 Ascend C 的 kernel 结构，到算子、Tiling、流水线、双缓冲、数据搬运和同步。
+这些词条介绍昇腾设备侧的编程模型、算子开发方式和运行时概念：从 Ascend C 的 kernel 结构，到算子、Tiling、内存管理、张量、流水线、双缓冲、数据搬运、同步、融合与调度。
 
 .. toctree::
    :maxdepth: 2
@@ -19,8 +19,4 @@
    数据搬运 (Data Copy) <data-copy.md>
    同步 (Synchronization) <synchronization.md>
    算子融合 (Operator Fusion) <operator-fusion.md>
-
-规划中
-------
-
-算子调度 (Operator Scheduling)。
+   算子调度 (Operator Scheduling) <operator-scheduling.md>
