@@ -12,12 +12,15 @@
    算子 (Operator) <operator.md>
    内核 (Kernel) <kernel.md>
    Tiling 分块 <tiling.md>
+   内存管理 <memory-management.md>
+   张量 (Tensor) <tensor.md>
    流水线 (Pipeline) <pipeline.md>
    双缓冲 (Double Buffering) <double-buffering.md>
    数据搬运 (Data Copy) <data-copy.md>
    同步 (Synchronization) <synchronization.md>
+   算子融合 (Operator Fusion) <operator-fusion.md>
 
 规划中
 ------
 
-内存管理、张量 (Tensor)、LocalTensor/GlobalTensor、算子融合、算子调度。
+算子调度 (Operator Scheduling)。

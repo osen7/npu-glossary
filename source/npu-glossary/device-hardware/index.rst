@@ -12,8 +12,10 @@
    AIC/AIV <aic-aiv.md>
    AI CPU <ai-cpu.md>
    NPU SoC <npu-soc.md>
+   DVPP 数字视觉预处理 <dvpp.md>
    Cube 计算单元 <cube-unit.md>
    Vector 计算单元 <vector-unit.md>
+   SIMD 与 SIMT <simd-simt.md>
    Scalar 计算单元 <scalar-unit.md>
    MTE 搬运引擎 <mte.md>
    L0 Buffer <l0-buffer.md>
@@ -23,6 +25,7 @@
    HBM 高带宽内存 <hbm.md>
    BIU 总线接口单元 <bus-interface-unit.md>
    HCCS 片间互联 <hccs.md>
+   UnifiedBus（灵衢） <unifiedbus.md>
    NPU 存储层次 <memory-hierarchy.md>
    分形格式 (ND/NZ) <fractal-format.md>
    Fixpipe 流水 <fixpipe.md>

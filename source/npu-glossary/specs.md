@@ -37,13 +37,15 @@
 | 型号 | 时间 | 定位 | FP8 | FP4 | 内存 | 带宽 | 互联 | 来源 |
 |---|---|---:|---:|---:|---|---:|---:|---|
 | Ascend 950PR | 2026 Q1 发布，2026-04 量产 | 推理 Prefill、推荐 | 1 PFLOPS | 2 PFLOPS | 128 GB HiBL 1.0 | 1.6 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html) |
-| Ascend 950DT | 原计划 2026 Q4；报道称 2026-08 上线华为云 | 推理 Decode、训练 | 1 PFLOPS | 2 PFLOPS | 144 GB HiZQ 2.0 | 4 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html) / [上线报道](https://ai.zol.com.cn/1195/11955311.html) |
+| Ascend 950DT | 原计划 2026 Q4；报道称 2026-08 上线华为云 | 推理 Decode、训练 | 1 PFLOPS¶ | 2 PFLOPS | 144 GB HiZQ 2.0 | 4 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html) / [上线报道](https://ai.zol.com.cn/1195/11955311.html) |
 | Ascend 960DT | 2027 Q1 | 训练/推理 | 2 PFLOPS | 4 PFLOPS | 288 GB | 9.6 TB/s | 2.2 TB/s | [发布会](https://www.icsmart.cn/142126/) |
 | Ascend 960PR | 2027 Q3 | 推理 | 2 PFLOPS | 8 PFLOPS | 192 GB | 2.4 TB/s | 2.2 TB/s | [发布会](https://www.icsmart.cn/142126/) |
 | Ascend 970 | 2028 | 训练/推理 | 3.6 PFLOPS | 14 PFLOPS | 288 GB | 14.4 TB/s | 4.4 TB/s | [发布会](https://www.icsmart.cn/142126/) |
 | Ascend 980 | 2029（规划） | 未公开 | 7.2 PFLOPS | 28 PFLOPS | 384 GB | 未公开 | 未公开 | [发布会](https://www.icsmart.cn/142126/) |
 
-互联口径：910B 整机 8 卡 Fullmesh 双向 392 GB/s；910C 整机 784 GB/s（公开报道，整机口径）；单条 HCCS link 速率未公开。
+¶ 华为 Atlas 950DT 产品文档给出单颗 FP8 919 TFLOPS（另一档 804），发布会口径 1 PFLOPS 是近似上限；两者不矛盾，但引用时要写清口径。
+
+互联口径：910B 整机 8 卡 Fullmesh 双向 392 GB/s；910C 整机 784 GB/s（公开报道，整机口径）；950DT 整机 8 卡 Fullmesh 双向 784 GB/s（华为产品文档，整机口径）；单条 HCCS link 速率未公开。
 
 950 系列的两个版本使用同一计算核心，差异主要在内存子系统：950PR 用自研 HiBL 1.0，面向成本敏感的 Prefill/推荐；950DT 用 HiZQ 2.0，面向带宽敏感的 Decode/训练。**不要把这俩的内存参数写反**——这是中文报道里最常见的错误。
 

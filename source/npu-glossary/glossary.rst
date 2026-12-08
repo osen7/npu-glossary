@@ -140,3 +140,24 @@
 
    SoC
       片上系统，集成 AI Core、AI CPU、DVPP、BIU/NoC、内存控制器和 HCCS/PCIe。
+
+   内存管理
+      Ascend C 在 kernel 初始化阶段用 TPipe/TQue/TBuf 划好片上 buffer，运行期只复用不 malloc。
+
+   张量
+      数据指针 + shape + dtype + 排布 + 存储空间的组合；GM 上是 GlobalTensor，片上为 LocalTensor。
+
+   算子融合
+      把相邻算子合成一个 kernel 或粗任务，减少启动次数和 HBM 往返。
+
+   DVPP
+      310/310P 上的图像视频预处理硬件，负责解码、编码、缩放、裁剪、色域转换。
+
+   AI Core 利用率
+      AIC/AIV 忙碌时间占比；要区分真忙与等数据，不能只看一个百分比。
+
+   带宽利用率
+      实际 HBM/L2 流量与理论峰值的比值，用来判断是否带宽受限。
+
+   量化
+      把 FP32/FP16 压成 INT8/FP8/FP4，用更少字节换带宽和算力；需要 scale/校准/算子支持。
