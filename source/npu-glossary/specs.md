@@ -27,7 +27,7 @@
 | 型号 | 时间 | 定位 | FP8 | FP4 | 内存 | 带宽 | 互联 |
 |---|---|---|---:|---:|---|---:|---:|
 | Ascend 950PR | 2026 Q1 发布，2026-04 量产 | 推理 Prefill、推荐 | 1 PFLOPS | 2 PFLOPS | 128 GB HiBL 1.0 | 1.6 TB/s | 2 TB/s |
-| Ascend 950DT | 2026 Q4 规划；报道称 2026-08 上线华为云 | 推理 Decode、训练 | 1 PFLOPS | 2 PFLOPS | 144 GB HiZQ 2.0 | 4 TB/s | 2 TB/s |
+| Ascend 950DT | 原计划 2026 Q4；报道称 2026-08 上线华为云 | 推理 Decode、训练 | 1 PFLOPS | 2 PFLOPS | 144 GB HiZQ 2.0 | 4 TB/s | 2 TB/s |
 | Ascend 960DT | 2027 Q1 | 训练/推理 | 2 PFLOPS | 4 PFLOPS | 288 GB | 9.6 TB/s | 2.2 TB/s |
 | Ascend 960PR | 2027 Q3 | 推理 | 2 PFLOPS | 8 PFLOPS | 192 GB | 2.4 TB/s | 2.2 TB/s |
 | Ascend 970 | 2028 | 训练/推理 | 3.6 PFLOPS | 14 PFLOPS | 288 GB | 14.4 TB/s | 4.4 TB/s |

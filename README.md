@@ -67,6 +67,11 @@ npu-glossary/
 | 未公开 | 厂商未披露，本文不填数字 |
 | 规划 | 路线图产品，尚未规模出货 |
 
+## 致谢
+
+- [gpu-glossary-zh](https://github.com/miter6/gpu-glossary-zh)：结构与写作风格的参考（MIT）。
+- 华为 CANN 文档、华为全联接大会公开材料：本词典的事实来源。
+
 ## 许可
 
 MIT License，见 [LICENSE](LICENSE)。

@@ -51,7 +51,8 @@
 
 - **310（2018）**：边缘推理 SoC，2 个 AI Core（公开资料），8–11 TFLOPS FP16。
 - **910A（2019）**：32 个 AI Core，256 TFLOPS FP16，HBM2。
-- **910B / 910C（2022–2025）**：AIC/AIV 分离，FP16 算力 280–414 TFLOPS（按 SKU），910C 为双 die。
+- **910B（2022–2023）**：AIC/AIV 分离，FP16 算力 280–414 TFLOPS（按 SKU）。
+- **910C（2025）**：双 die 封装，约 800 TFLOPS FP16（公开报道）。
 - **950（2026）**：SIMD/SIMT 双模式，FP8 1 PFLOPS / FP4 2 PFLOPS，自研 HBM。
 - **960 / 970（2027–2028，规划）**：算力与带宽继续翻倍。
 
