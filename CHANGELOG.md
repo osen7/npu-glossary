@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-08：补主机章 5 篇
+
+- 新增：算子库、编译器、量化工具、调试工具、MindSpore。内容页从 54 篇到 59 篇，主机章从 8 篇到 13 篇。
+- 把“模型编译（ATC）”和“算子编译（bisheng/ccec）”拆开讲；补 AMCT/Golden Stick 的量化链路、分层调试工具、MindSpore 的 Graph/PyNative 与 HCCL。
+- 更新主机章索引、roadmap、README 与术语表。
+
 ## 2026-12-08：补 9 篇词条与 950DT 口径
 
 - 新增：内存管理、张量、算子融合；SIMD/SIMT、UnifiedBus、DVPP；AI Core 利用率、带宽利用率、量化。内容页从 45 篇到 54 篇。

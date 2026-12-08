@@ -13,10 +13,12 @@
    Runtime <runtime.md>
    Driver 驱动 <driver.md>
    ATC 模型转换 <atc.md>
+   算子库 <operator-library.md>
+   编译器 <compiler.md>
+   量化工具 <quantization-tools.md>
+   调试工具 <debugging-tools.md>
    msprof 性能分析 <msprof.md>
    PyTorch NPU <pytorch-npu.md>
+   MindSpore <mindspore.md>
 
-规划中
-------
-
-算子库、编译器、量化工具、调试工具、MindSpore 适配。
+主机章暂无高优先级缺口；后续按 issue 补。

@@ -12,11 +12,7 @@
 
 ## 主机软件
 
-- 算子库（NN / ATB / aclblas）
-- 编译器与 bisheng / ccec
-- 量化工具
-- 调试工具
-- MindSpore 适配
+暂无高优先级缺口；算子库、编译器、量化工具、调试工具、MindSpore 已收录。
 
 ## 性能
 

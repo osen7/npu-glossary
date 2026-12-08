@@ -8,11 +8,11 @@
 
 - **设备硬件**：达芬奇架构、AI Core / AI CPU / AIC/AIV、Cube / Vector / Scalar / SIMD/SIMT、MTE / Fixpipe、L0 / L1 / L2 / UB、HBM、BIU、HCCS、UnifiedBus、SoC、DVPP、分形格式，以及 310 → 910 → 910B/910C → 950 → 960 → 970 的代际演进。
 - **设备软件**：Ascend C、TBE、算子、kernel、tiling、内存管理、张量、流水线、双缓冲、数据搬运、同步、算子融合。
-- **主机软件**：CANN、AscendCL、HCCL、Runtime、Driver、ATC、msprof、PyTorch NPU。
+- **主机软件**：CANN、AscendCL、HCCL、Runtime、Driver、ATC、算子库、编译器、量化工具、调试工具、msprof、PyTorch NPU、MindSpore。
 - **性能**：Roofline、算术强度、带宽/算力受限、访存连续性、延迟隐藏、AI Core/带宽利用率、量化、瓶颈分析。
 - **规格总表**：[芯片规格总表](source/npu-glossary/specs.md)，集中维护 310/310P/910A/910B/910C/950PR/950DT/960/970/980 的关键参数和出处。
 
-当前 54 个内容页；尚未完成的词条统一放在 [roadmap](source/npu-glossary/roadmap.md)，不挂进导航。
+当前 59 个内容页；尚未完成的词条统一放在 [roadmap](source/npu-glossary/roadmap.md)，不挂进导航。
 
 ## 快速开始
 

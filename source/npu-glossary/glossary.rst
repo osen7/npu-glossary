@@ -161,3 +161,18 @@
 
    量化
       把 FP32/FP16 压成 INT8/FP8/FP4，用更少字节换带宽和算力；需要 scale/校准/算子支持。
+
+   算子库
+      CANN 预实现并调优的算子集合，分 NN/BLAS/ATB/DVPP/HCCL 等层。
+
+   编译器
+      模型走 ATC 生成 om，算子走 bisheng/ccec 生成算子包；两条路径别混。
+
+   量化工具
+      把模型压成 INT8/FP8/FP4 的工具链，CANN 侧是 AMCT，MindSpore 侧是 Golden Stick。
+
+   调试工具
+      按框架、CANN 日志、设备健康、msprof 分层排查的工具组合。
+
+   MindSpore
+      华为的开源深度学习框架，默认 Graph Mode，多卡走 HCCL。
