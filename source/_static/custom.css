@@ -1,0 +1,13 @@
+.wy-nav-content {
+    max-width: 1100px;
+}
+
+/* 宽表格在 RTD 主题下默认不换行，长参数表会溢出。 */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+code {
+    font-size: 90%;
+}

@@ -1,0 +1,4 @@
+# Sphinx 7.4.x 与 myst-parser 3.0.x 兼容；myst-parser 3.0.1 要求 sphinx<8。
+sphinx==7.4.7
+myst-parser==3.0.1
+sphinx-rtd-theme==3.0.2

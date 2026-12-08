@@ -1,0 +1,32 @@
+# 变更记录
+
+## 2026-12-08：事实纠错与 950 系列
+
+这一版按“每个数字有出处、未公开不编造”的标准重写，主要变更：
+
+### 纠错
+
+- **MTE**：删除“Matrix Multiply Engine / MTE1-3 三代矩阵引擎”的错误定义，改为 Memory Transfer Engine，MTE1/2/3 是三条并行搬运通路；删除 `PIPE_MTE2` 等矩阵乘同步的错误示例。
+- **UB / L1**：明确两者是独立存储；910B 为 UB 192 KB、L1 512 KB、L0C 128 KB，删除“UB = L1、910B UB 512 KB”的错误。
+- **910B 规格**：改为 20–24 个 AIC、280–414 TFLOPS FP16、L2 192 MB；删除“32 核 / 512 TFLOPS / 64 MB L2”。
+- **310/310P**：区分 310（2 核，8–11 TFLOPS，8 GB LPDDR4X）与 310P（8 核，70 TFLOPS / 140 TOPS，24 GB LPDDR4X）；删除“310 单核 32 TFLOPS”“310 用 DDR4”。
+- **910C**：标注为双 die、公开报道口径，不再写成确定参数。
+- **API**：删除 `barrier(PIPE_*)`、`LoadL0A`、`StoreL0C`、`SparseMatMul`、`aclrtGetMTEVersion`、`--mte-version` 等不存在的接口，改用 `DataCopy`、`LoadData`、`Matmul`、`Fixpipe`、`PipeBarrier`、`SetFlag/WaitFlag`。
+- **虚构数据**：删除没有测试环境的“ResNet-50 实测性能”表和“MTE4 推测”。
+- **2:4 稀疏**：删除把 NVIDIA 概念安到昇腾 MTE 上的内容。
+
+### 新增
+
+- **芯片规格总表**：310/310P/910A/910B1-B4/910C/950PR/950DT/960DT/960PR/970/980 的算力、内存、带宽、互联与出处。
+- **Ascend 950 系列**：950PR/950DT 的定位、规格、SIMD/SIMT、FP8/FP4、自研 HBM、超节点与时间线。
+- **术语表**：核心术语的一句话定义，并进入 Sphinx 索引。
+- **roadmap**：把未写的 40 多个词条从导航移到规划页，避免 404。
+- **HCCL / AscendCL / CANN / Roofline**：四篇主机侧与性能基础词条。
+
+### 工程
+
+- 增加 `LICENSE`（MIT）、`.gitignore`、`.readthedocs.yaml`、GitHub Actions。
+- `requirements.txt` 钉死 `sphinx==7.4.7`，避免 myst-parser 与 Sphinx 版本漂移。
+- `make check` 用 `-W --keep-going` 严格构建；当前 0 warning。
+- 删除 `build/` 与 vendored 的 `gpu-glossary-zh/` 引用副本；上游项目改为链接引用。
+- 修正 `custom.css` 的 `max-width: 60%`，宽表格允许换行。
