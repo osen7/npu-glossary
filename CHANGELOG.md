@@ -1,5 +1,14 @@
 # 变更记录
 
+## 2026-12-08：对照 gpu-glossary 扩写
+
+- 新增 24 篇词条：AIC/AIV、Fixpipe、存储层次、分形格式、NPU SoC、HCCS；算子、Kernel、Tiling、流水线、双缓冲、数据搬运、同步；Runtime、Driver、ATC、msprof、PyTorch NPU；算术强度、带宽受限、算力受限、延迟隐藏、访存连续性、性能瓶颈。
+- 内容页从 21 篇扩到 45 篇，四章比例从 15/2/3/1 调整为 21/9/8/7。
+- 新增 4 张 SVG：AI Core 数据通路、NPU 存储层次、三段流水与双缓冲、Roofline 示意。
+- 按上游体例统一问句标题、正文互链和“下一跳 + 官方链接”的收尾；readme 增加 ASCII 标识与阅读路径。
+- 关键纠错：`TQue` 的 depth 不是双缓冲开关（由 `InitBuffer` 的 num 控制）；`block_dim` 按纯 Vector / 纯 Cube / 融合三类分别配置；910B 的 Fixpipe 是 L0C→GM/L1，L0C→UB 仅 950 起；310 的 L2 为 8 MB；HCCS 补全称与 392/784 GB/s 整机口径；分形格式改为 Zz/Zn/Nz 并修正维度顺序。
+- `make check` 严格构建 0 warning；站内链接 2683 处、0 断链；术语表 45 条。
+
 ## 2026-12-08：事实纠错与 950 系列
 
 这一版按“每个数字有出处、未公开不编造”的标准重写，主要变更：

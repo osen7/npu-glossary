@@ -1,7 +1,7 @@
 主机软件
 ========
 
-主机侧软件栈负责设备管理、模型加载、算子下发和集合通信。当前收录 CANN、AscendCL 和 HCCL；编译器、msprof、ATC 等词条见 [roadmap](/npu-glossary/roadmap)。
+主机侧软件栈负责设备管理、模型加载、算子下发和集合通信：CANN、AscendCL、HCCL、Runtime、Driver、ATC、msprof 与 PyTorch NPU 适配。
 
 .. toctree::
    :maxdepth: 2
@@ -10,8 +10,13 @@
    CANN <cann.md>
    AscendCL <ascendcl.md>
    HCCL 集合通信 <hccl.md>
+   Runtime <runtime.md>
+   Driver 驱动 <driver.md>
+   ATC 模型转换 <atc.md>
+   msprof 性能分析 <msprof.md>
+   PyTorch NPU <pytorch-npu.md>
 
 规划中
 ------
 
-算子库、ATC 模型转换、Runtime API、Driver、msprof、量化工具、调试工具、PyTorch NPU、MindSpore 适配。
+算子库、编译器、量化工具、调试工具、MindSpore 适配。

@@ -32,8 +32,8 @@ extern "C" __global__ __aicore__ void add_kernel(
 {
     // 1. TPipe 管理 UB 缓冲区
     TPipe pipe;
-    TQue<TPosition::VECIN, 2> inQueX, inQueY;
-    TQue<TPosition::VECOUT, 2> outQueZ;
+    TQue<TPosition::VECIN, 1> inQueX, inQueY;   // depth=1；num=2 才是双缓冲
+    TQue<TPosition::VECOUT, 1> outQueZ;
     pipe.InitBuffer(inQueX, 2, TILE_BYTES);
     pipe.InitBuffer(inQueY, 2, TILE_BYTES);
     pipe.InitBuffer(outQueZ, 2, TILE_BYTES);
@@ -60,7 +60,7 @@ extern "C" __global__ __aicore__ void add_kernel(
 | `TPosition::A1` | L1 | Cube 输入中转 |
 | `TPosition::A2` / `B2` | L0A / L0B | Cube 左右矩阵 |
 | `TPosition::CO1` | L0C | Cube 结果 |
-| `TPosition::CO2` | UB | Fixpipe 输出 |
+| `TPosition::CO2` | 结果 C（GM/UB 随产品） | Fixpipe 输出 |
 
 用 `LocalTensor<T>` 表示片上存储，用 `GlobalTensor<T>` 表示 GM。不要把 `LocalTensor` 当成“任意片上指针”——它的位置由 `TQue`/`TBuf` 的分配决定。
 
@@ -69,7 +69,7 @@ extern "C" __global__ __aicore__ void add_kernel(
 - **搬入**：`DataCopy(dstLocal, srcGlobal[offset], count)`，由 MTE2 执行。
 - **搬出**：`DataCopy(dstGlobal[offset], srcLocal, count)`，由 MTE3 执行。
 - **L1 → L0**：`LoadData`，由 MTE1 执行。
-- **L0C → UB/GM**：`Fixpipe`，由 Fixpipe 流水执行。
+- **L0C → GM**：`Fixpipe`，由 Fixpipe 流水执行；950 起另支持 L0C → UB。
 
 同步优先用 `TQue`：
 
@@ -120,7 +120,7 @@ mm.IterateAll(cGm);
 ## 性能要点
 
 1. **先算容量**：UB 192 KB（910B）、L0C 128 KB（910B），tiling 从容量倒推。
-2. **再做双缓冲**：`TQue` 深度 2，让 MTE2/MTE3 和计算重叠。
+2. **再做双缓冲**：把 `InitBuffer` 的 num 设为 2（不是改 `TQue` 的 depth），让 MTE2/MTE3 和计算重叠。
 3. **减少 Scalar 开销**：循环内少做除法/取模，地址预计算。
 4. **对齐**：UB 32 B、L0 512 B，尾块单独处理。
 5. **测量**：用 msprof 看 MTE2/MTE3/Vector/Cube 的忙碌与等待，不要凭感觉调。

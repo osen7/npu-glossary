@@ -8,7 +8,7 @@ Cube 计算单元是昇腾 AI Core 里负责矩阵乘加的硬件模块。它以
 - **B 矩阵**：L0B Buffer，64 KB；
 - **C 矩阵**：L0C Buffer，910A 为 256 KB，910B 为 128 KB。
 
-Cube 不直接读 UB。正确路径是 `GM → L2 → L1 → L0A/L0B → Cube → L0C → Fixpipe → UB/GM`。L1 是 Cube 的输入中转，UB 是 Vector 的工作区，两者不能混用。
+Cube 不直接读 UB。正确路径是 `GM → L2 → L1 → L0A/L0B → Cube → L0C → Fixpipe → GM`（950 起另支持 L0C → UB）。L1 是 Cube 的输入中转，UB 是 Vector 的工作区，两者不能混用。
 
 ## 算力口径
 

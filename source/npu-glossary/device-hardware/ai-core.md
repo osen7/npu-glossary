@@ -1,6 +1,10 @@
 # 什么是 AI Core？
 
-AI Core 是昇腾 NPU 执行算子计算的基本单元。一个芯片由多个 AI Core 组成，每个 AI Core 内部有 Cube、Vector、Scalar 三类计算单元，以及 L0/L1/UB 等片上存储和 MTE 搬运引擎。
+AI Core 是昇腾 NPU 执行算子计算的基本单元（见 [达芬奇架构](/npu-glossary/device-hardware/davinci-architecture)）。一个芯片由多个 AI Core 组成，每个 AI Core 内部有 Cube、Vector、Scalar 三类计算单元，以及 L0/L1/UB 等片上存储和 MTE 搬运引擎。
+
+![AI Core 数据通路](npu-ai-core.svg)
+
+> 图中容量按 910A / 910B 顺序标注；910B 起 AIC/AIV 分离，AIV 通过 L2 交互。
 
 ## 内部组成
 
@@ -26,14 +30,14 @@ AI Core 是昇腾 NPU 执行算子计算的基本单元。一个芯片由多个 
 | Ascend 910C | 约 40–48 个 AIC（双 die，公开报道） | 约 800 TFLOPS |
 | Ascend 950PR / 950DT | 未公开 | FP8 1 PFLOPS（整芯片） |
 
-从 910B 开始，Cube 核（AIC）和 Vector 核（AIV）分离部署，AIV 数量约为 AIC 的 2 倍；两者之间没有直连数据通道，数据交互经过 L2。写算子时 `block_dim` 要按 AIV 数量设置，而不是按 AIC。
+从 910B 开始，Cube 核（AIC）和 Vector 核（AIV）分离部署，AIV 数量约为 AIC 的 2 倍；两者之间没有直连数据通道，数据交互经过 L2。`block_dim` 不能一概按 AIV 配：纯 Vector 算子按 AIV 数、纯 Cube 算子按 AIC 数、Cube/Vector 融合算子按“AIC + 2×AIV”的组合数（910B1 为 24）。
 
 ## 数据通路
 
 Cube 和 Vector 走两条不同的搬运路径：
 
 ```text
-Cube:   GM → L2 → L1 → L0A/L0B → Cube → L0C → Fixpipe → UB/GM
+Cube:   GM → L2 → L1 → L0A/L0B → Cube → L0C → Fixpipe → GM（950 起可到 UB）
 Vector: GM → L2 → UB → Vector → UB → GM
 ```
 
@@ -62,7 +66,7 @@ extern "C" __global__ __aicore__ void kernel(GM_ADDR x, GM_ADDR y)
 - **算力不是唯一瓶颈**：Cube 利用率受 tiling、L0C 容量、双缓冲影响；Vector 算子通常受 UB 带宽和指令发射率限制。
 - **少做 Scalar 工作**：循环内的地址计算、分支会增加 Scalar 流水压力。
 - **避免 UB 溢出**：910B 单核 UB 只有 192 KB，双缓冲会让可用空间再减半。
-- **按 AIV 配核**：910B 上 `block_dim` 超过 AIV 数量不会带来更多并行。
+- **按算子类型配核**：纯 Vector 用 AIV 数、纯 Cube 用 AIC 数、融合算子用组合数；超过物理核数不会带来更多并行。
 
 ## 相关链接
 

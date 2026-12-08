@@ -6,7 +6,7 @@ L2 是多个 AI Core 共享的片上缓存，位于 AI Core 和 HBM 之间。它
 
 | 芯片 | L2 容量 | 说明 |
 |---|---:|---|
-| Ascend 310 | 0.5–1 MB | 公开资料，边缘 SoC |
+| Ascend 310 | 8 MB | 公开资料，边缘 SoC；310P 未确认 |
 | Ascend 910A | 32 MB | 全芯片共享 |
 | Ascend 910B | 192 MB | 全芯片共享 |
 | Ascend 910C | 未公开 | 双 die 封装 |

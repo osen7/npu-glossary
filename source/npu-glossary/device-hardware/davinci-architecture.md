@@ -12,6 +12,10 @@
 
 三者不是“CPU 核里的三个 ALU”，而是并列的硬件流水：Cube 和 Vector 可以同时工作，由 Scalar 发出的同步事件协调。
 
+![NPU 存储层次](npu-memory-hierarchy.svg)
+
+> L1 与 UB 是两块独立存储；Cube 走 GM → L2 → L1 → L0，Vector 走 GM → L2 → UB。
+
 ## 数据通路
 
 ```text
@@ -20,16 +24,18 @@
                     │                         │                │
                     │                       Cube ─▶ L0C        │
                     │                         │                │
-                    │                    Fixpipe ─▶ UB ──┐     │
+                    │                 Fixpipe ─▶ GM              │
                     │ MTE2 ─▶ UB ─▶ Vector / Scalar ◀───┘     │
                     │            │                             │
                     │          MTE3 ─▶ GM / L1                 │
                     └──────────────────────────────────────────┘
 ```
 
+950 起 Fixpipe 另支持 L0C → UB，图中未展开。
+
 两条主路径要分开记：
 
-- **Cube 路径**：GM → L2 → L1 → L0A/L0B → Cube → L0C → Fixpipe → UB 或 GM。
+- **Cube 路径**：GM → L2 → L1 → L0A/L0B → Cube → L0C → Fixpipe → GM（950 起支持 L0C → UB）。
 - **Vector 路径**：GM → L2 → UB → Vector → UB → GM。
 
 把 Cube 的输入说成“UB → L0”是常见的错误：Cube 的输入缓存是 L1，L0 在 L1 和 Cube 之间。

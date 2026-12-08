@@ -5,6 +5,7 @@
 
 .. toctree::
    :maxdepth: 2
+   :numbered:
    :caption: 目录
 
    npu-glossary/readme.md

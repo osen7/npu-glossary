@@ -15,13 +15,13 @@ L0 的总量很小，所以 Cube 必须把大矩阵切成 16×16×16 的分形�
 ## 数据流
 
 ```text
-L1 ──MTE1──▶ L0A/L0B ──▶ Cube ──▶ L0C ──Fixpipe──▶ UB / GM
+L1 ──MTE1──▶ L0A/L0B ──▶ Cube ──▶ L0C ──Fixpipe──▶ GM（950 起可到 UB）
 ```
 
 - L1 → L0 由 MTE1 搬运，接口是 `LoadData`，不是 `LoadL0A`。
 - Cube 从 L0A/L0B 读操作数，把结果写 L0C。
-- L0C 的结果由 Fixpipe 搬出，可顺带做量化、类型转换、格式转换。
-- L0 不直连 GM，也不直连 UB；所有数据都要经过 L1 或 Fixpipe。
+- L0C 的结果由 Fixpipe 搬出到 GM（950 起可到 UB），可顺带做量化、类型转换、格式转换。
+- L0 不直连 GM，也不直连 UB；L0A/L0B 经 L1 搬入，L0C 经 Fixpipe 搬出。
 
 ## 编程方式
 

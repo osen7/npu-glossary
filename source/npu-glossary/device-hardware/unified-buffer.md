@@ -31,7 +31,7 @@ UB 在 Ascend C 里用 `LocalTensor` 表示，通过 `TPipe`/`TQue` 申请：
 
 ```cpp
 TPipe pipe;
-TQue<TPosition::VECIN, 2> inQue;
+TQue<TPosition::VECIN, 1> inQue;   // depth=1；双缓冲由 InitBuffer 的 num 控制
 pipe.InitBuffer(inQue, 2, tileBytes);
 
 LocalTensor<half> x = inQue.AllocTensor<half>();
@@ -39,7 +39,7 @@ DataCopy(x, xGm[offset], tileLen);
 inQue.EnQue(x);
 ```
 
-`TQue` 的第二个参数是队列深度：1 表示单缓冲，2 表示双缓冲。深度 2 时 `InitBuffer` 会分配两块，UB 占用翻倍。
+`TQue` 的模板参数 depth 是“连续入队次数”，与双缓冲无关，官方推荐 1；双缓冲由 `InitBuffer` 的 num 控制：num=1 单块，num=2 两块，UB 占用翻倍。
 
 ## 常见误解
 

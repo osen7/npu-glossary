@@ -6,6 +6,10 @@ Roofline 模型用一个不等式回答“这个算子理论上能跑多快”�
 性能 ≤ min(峰值算力, 算术强度 × 内存带宽)
 ```
 
+![Roofline 示意](../device-hardware/npu-roofline.svg)
+
+> 示意图，未按比例；同一算子在 FP16/FP8 下的算术强度和脊点不同。
+
 其中算术强度（Arithmetic Intensity，AI）= 计算量（FLOPs）/ 访存量（Bytes）。把 AI 放在横轴、性能放在纵轴，屋顶形状的折线就是 Roofline：左边是带宽受限的斜坡，右边是算力受限的平台。
 
 ## 平衡点

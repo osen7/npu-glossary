@@ -1,7 +1,7 @@
 设备软件
 ========
 
-这些词条介绍昇腾设备侧的编程模型、算子开发方式和运行时概念。当前收录 Ascend C 与 TBE；算子、Tiling、流水线等词条见 [roadmap](/npu-glossary/roadmap)。
+这些词条介绍昇腾设备侧的编程模型、算子开发方式和运行时概念：从 Ascend C 的 kernel 结构，到算子、Tiling、流水线、双缓冲、数据搬运和同步。
 
 .. toctree::
    :maxdepth: 2
@@ -9,8 +9,15 @@
 
    Ascend C <ascend-c.md>
    TBE 算子开发 <tbe.md>
+   算子 (Operator) <operator.md>
+   内核 (Kernel) <kernel.md>
+   Tiling 分块 <tiling.md>
+   流水线 (Pipeline) <pipeline.md>
+   双缓冲 (Double Buffering) <double-buffering.md>
+   数据搬运 (Data Copy) <data-copy.md>
+   同步 (Synchronization) <synchronization.md>
 
 规划中
 ------
 
-算子 (Operator)、内核 (Kernel)、数据搬运、流水线、同步屏障、内存管理、Tensor/LocalTensor/GlobalTensor、算子融合、Tiling、双缓冲、算子调度。完成后再加入上方目录。
+内存管理、张量 (Tensor)、LocalTensor/GlobalTensor、算子融合、算子调度。

@@ -31,7 +31,7 @@
       矩阵乘加单元，以 16×16×16 分形为基本粒度，输入来自 L0A/L0B，结果写 L0C。
 
    Fixpipe
-      把 L0C 结果搬到 UB 或 GM 的流水，可顺带做量化/格式转换。
+      把 L0C 结果搬到 GM 的流水，可顺带做量化/格式转换；950 起支持 L0C → UB。
 
    HBM
       High Bandwidth Memory，昇腾训练芯片的片外高带宽主存。
@@ -77,3 +77,66 @@
 
    HiBL / HiZQ
       华为自研 HBM：HiBL 1.0 用于 950PR，HiZQ 2.0 用于 950DT。
+
+   算子
+      在设备侧完成一次具体计算的实现单元；可以是框架算子、CANN 算子库算子或自定义 Ascend C 算子。
+
+   内核
+      Ascend C 的 kernel 函数，用 extern "C" __global__ __aicore__ 声明，参数是 GM_ADDR 与 tiling。
+
+   流水线
+      MTE2、Vector/Cube、MTE3 等硬件流水在事件同步下重叠执行；靠 TQue 深度和 buffer 份数控制。
+
+   双缓冲
+      用两份 buffer 做 ping-pong，让下一块搬入与当前块计算重叠；`InitBuffer` 的 num=2 即可，`TQue` 的 depth 保持 1。
+
+   数据搬运
+      用 DataCopy/LoadData 在 GM、L1、L0、UB 之间搬数据；分别由 MTE2、MTE1、MTE3 执行。
+
+   同步
+      用 TQue 的 EnQue/DeQue 或 SetFlag/WaitFlag、PipeBarrier 约束流水顺序；不是 barrier(PIPE_*)。
+
+   ATC
+      Ascend Tensor Compiler，把 ONNX/Caffe/TensorFlow 模型编译成昇腾 .om 离线模型的工具。
+
+   msprof
+      CANN 自带的性能采集与分析工具，输出 timeline 与 summary，用来定位算子、搬运和同步瓶颈。
+
+   Runtime
+      CANN 的运行时层，管理 device、context、stream、event 和内存，AscendCL 在其上封装。
+
+   驱动
+      设备驱动与固件层，负责设备管理、内存映射和任务提交；不是 CANN Runtime。
+
+   PyTorch NPU
+      通过 torch_npu 把 PyTorch 张量和算子落到昇腾设备；迁移时要处理 dtype、contiguous、动态 shape 和 HCCL 初始化。
+
+   算术强度
+      FLOPs / Bytes，决定算子在 Roofline 上落在带宽斜坡还是算力平台。
+
+   带宽受限
+      算子性能受 HBM/L2 带宽限制；优化方向是融合、tiling、减少读写和低精度。
+
+   算力受限
+      算子性能受 Cube/Vector 算力限制；优化方向是提高利用率、减少无效计算和同步。
+
+   延迟隐藏
+      用流水重叠、双缓冲和足够大的 tile 把搬运/计算延迟盖住；昇腾没有 GPU occupancy 的等价物。
+
+   访存连续性
+      一次搬运的地址连续、起始地址与长度对齐；比 GPU 的 memory coalescing 更依赖 DataCopy 参数。
+
+   性能瓶颈
+      用 Roofline 判断带宽/算力受限，再用 msprof timeline 定位到具体流水和算子。
+
+   HCCS
+      Huawei Cache Coherence System，昇腾节点内 CPU–NPU、NPU–NPU 的缓存一致性高速互联。
+
+   分形格式
+      Cube 操作数的分块布局，A2 上 A 用 Zz、B 用 Zn、C 用 Nz；950 的左矩阵改用 Nz。
+
+   存储层次
+      GM/HBM → L2 → L1/UB → L0 的多级结构；L1/UB/L0 显式管理，L2 是硬件缓存。
+
+   SoC
+      片上系统，集成 AI Core、AI CPU、DVPP、BIU/NoC、内存控制器和 HCCS/PCIe。

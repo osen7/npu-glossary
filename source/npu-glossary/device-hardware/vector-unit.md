@@ -10,7 +10,7 @@ GM → L2 → UB → Vector → UB → GM
               └── Scalar 负责循环、地址和同步
 ```
 
-910B 起 Cube 核（AIC）和 Vector 核（AIV）分离部署，AIV 数量约为 AIC 的 2 倍。写 Ascend C 算子时，`block_dim` 要按 AIV 数量配置，否则多出来的核不会参与计算。
+910B 起 Cube 核（AIC）和 Vector 核（AIV）分离部署，AIV 数量约为 AIC 的 2 倍。纯 Vector 算子的 `block_dim` 按 AIV 数量配置；Cube/Vector 融合算子要按 AIC 与 AIV 的组合数配置，不能一律按 AIV 翻倍（规则见 [AI Core](/npu-glossary/device-hardware/ai-core)）。
 
 ## 常见算子
 
@@ -107,7 +107,7 @@ extern "C" __global__ __aicore__ void add_kernel(
 }
 ```
 
-注意两点：`DataCopy` 按 32 字节对齐搬运，尾块不是 16 个 half 的整数倍时要单独处理；`TQue` 深度设为 1 时没有双缓冲，改成 2 并调整 `InitBuffer` 才能让搬运和计算重叠。
+注意两点：`DataCopy` 按 32 字节对齐搬运，尾块不是 16 个 half 的整数倍时要单独处理；上面是单缓冲示例，开双缓冲要把 `InitBuffer(inQueX, 1, ...)` 的 num 改成 2（不是改 `TQue` 的模板 depth）。
 
 ## 性能要点
 

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-label="昇腾 NPU 存储层次">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/>
+    </marker>
+    <style>
+      .b { stroke-width: 1.6; rx: 6; }
+      .host { fill: #eeeeee; stroke: #666; }
+      .hbm { fill: #fce5cd; stroke: #b45f06; }
+      .l2 { fill: #fff2cc; stroke: #bf9000; }
+      .l1 { fill: #d9ead3; stroke: #38761d; }
+      .ub { fill: #d0e0e3; stroke: #0b5394; }
+      .l0 { fill: #cfe2f3; stroke: #1f4e79; }
+      .comp { fill: #b4a7d6; stroke: #351c75; }
+      .t { font-family: "Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif; font-size: 14px; fill: #222; }
+      .s { font-family: "Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif; font-size: 12px; fill: #555; }
+      .h { font-family: "Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif; font-size: 19px; font-weight: 600; fill: #1f2937; }
+      .e { stroke: #444; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+      .e2 { stroke: #666; stroke-width: 1.4; fill: none; marker-end: url(#a); stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="680" fill="#ffffff"/>
+  <text x="30" y="34" class="h">昇腾 NPU 存储层次（910A / 910B）</text>
+
+  <!-- host -->
+  <rect x="350" y="60" width="300" height="52" class="b host"/>
+  <text x="500" y="82" text-anchor="middle" class="t">Host Memory（DDR）</text>
+  <text x="500" y="101" text-anchor="middle" class="s">通过 PCIe 与设备交互</text>
+
+  <!-- HBM -->
+  <rect x="250" y="145" width="500" height="66" class="b hbm"/>
+  <text x="500" y="170" text-anchor="middle" class="t">HBM / Global Memory (GM)</text>
+  <text x="500" y="191" text-anchor="middle" class="s">910A 32 GB / 1.2 TB/s；910B 32–64 GB / 1.6 TB/s；910C 128 GB / 3.2 TB/s（公开报道）</text>
+
+  <!-- L2 -->
+  <rect x="250" y="245" width="500" height="62" class="b l2"/>
+  <text x="500" y="269" text-anchor="middle" class="t">L2 Buffer（全芯片共享）</text>
+  <text x="500" y="289" text-anchor="middle" class="s">910A 32 MB；910B 192 MB</text>
+
+  <!-- AI core frame -->
+  <rect x="120" y="340" width="760" height="260" fill="#f7f9fc" stroke="#1f4e79" stroke-width="2" rx="10"/>
+  <text x="140" y="365" class="t" font-weight="600">单个 AI Core</text>
+
+  <!-- Cube path -->
+  <rect x="150" y="390" width="180" height="56" class="b l1"/>
+  <text x="240" y="413" text-anchor="middle" class="t">L1 Buffer</text>
+  <text x="240" y="432" text-anchor="middle" class="s">1 MB / 512 KB</text>
+
+  <rect x="150" y="485" width="80" height="50" class="b l0"/>
+  <text x="190" y="508" text-anchor="middle" class="t">L0A</text>
+  <text x="190" y="525" text-anchor="middle" class="s">64 KB</text>
+
+  <rect x="250" y="485" width="80" height="50" class="b l0"/>
+  <text x="290" y="508" text-anchor="middle" class="t">L0B</text>
+  <text x="290" y="525" text-anchor="middle" class="s">64 KB</text>
+
+  <rect x="380" y="390" width="110" height="70" class="b comp"/>
+  <text x="435" y="418" text-anchor="middle" class="t">Cube</text>
+  <text x="435" y="437" text-anchor="middle" class="s">16×16×16</text>
+
+  <rect x="380" y="490" width="110" height="56" class="b l0"/>
+  <text x="435" y="513" text-anchor="middle" class="t">L0C</text>
+  <text x="435" y="532" text-anchor="middle" class="s">256 / 128 KB</text>
+
+  <rect x="540" y="490" width="110" height="56" class="b l1"/>
+  <text x="595" y="513" text-anchor="middle" class="t">Fixpipe</text>
+  <text x="595" y="532" text-anchor="middle" class="s">L0C→GM（950:UB）</text>
+
+  <!-- UB -->
+  <rect x="540" y="390" width="150" height="66" class="b ub"/>
+  <text x="615" y="415" text-anchor="middle" class="t">Unified Buffer</text>
+  <text x="615" y="435" text-anchor="middle" class="s">256 KB / 192 KB</text>
+
+  <!-- Vector -->
+  <rect x="730" y="390" width="120" height="66" class="b comp"/>
+  <text x="790" y="415" text-anchor="middle" class="t">Vector</text>
+  <text x="790" y="435" text-anchor="middle" class="s">SIMD / AIV</text>
+
+  <rect x="730" y="485" width="120" height="56" class="b comp"/>
+  <text x="790" y="508" text-anchor="middle" class="t">Scalar</text>
+  <text x="790" y="527" text-anchor="middle" class="s">控制/地址</text>
+
+  <!-- arrows -->
+  <path d="M 500 112 L 500 145" class="e"/>
+  <path d="M 500 211 L 500 245" class="e"/>
+  <path d="M 400 307 L 240 307 L 240 390" class="e"/>
+  <path d="M 600 307 L 615 307 L 615 390" class="e"/>
+  <text x="330" y="330" class="s">MTE2 搬入</text>
+  <text x="625" y="350" class="s">MTE2 搬入</text>
+
+  <path d="M 240 446 L 240 485" class="e"/>
+  <text x="248" y="470" class="s">MTE1</text>
+
+  <path d="M 435 460 L 435 490" class="e"/>
+  <path d="M 190 485 L 190 470 L 435 470 L 435 460" class="e"/>
+  <path d="M 290 485 L 290 475 L 410 475 L 410 460" class="e"/>
+  <path d="M 300 446 L 300 485" class="e"/>
+  <path d="M 490 518 L 540 518" class="e"/>
+  <path d="M 690 423 L 730 423" class="e"/>
+  <path d="M 690 456 L 690 518 L 730 518" class="e"/>
+
+  <text x="30" y="640" class="s">要点：L1 与 UB 是两块独立存储；Cube 走 GM → L2 → L1 → L0，Vector 走 GM → L2 → UB。</text>
+  <text x="30" y="660" class="s">950/960 的片上存储容量未公开，图中不填数字。</text>
+</svg>
