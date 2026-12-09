@@ -23,9 +23,9 @@
 - **性能线**：Roofline → 算术强度 → 带宽/算力受限 → 延迟隐藏 → 利用率 → 量化 → 访存/局部性/流水线/多核 → 瓶颈分析。
 - **关心 950**：直接看 [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)，以及规格总表里的 960/970/980 路线图。
 
-## 与 gpu-glossary 的关系
+## 与 GPU 术语的边界
 
-本项目的**结构、写作风格和“超文本术语表”的组织方式**参考了 [gpu-glossary](https://github.com/modal-labs/gpu-glossary) 及其中文翻译 [gpu-glossary-zh](https://github.com/miter6/gpu-glossary-zh)（MIT）。但内容不是翻译：GPU 的 SM/Warp/Tensor Core 与昇腾的 AI Core/AIC/AIV/Cube 不是一一对应，凡是不能直接类比的概念，本词典会明确写“不能硬套”，而不是换一个词继续讲。
+本词典按昇腾自身的概念树组织，不把 GPU 的 SM/Warp/Tensor Core 直接套到 910B/950 上。凡是不能类比的概念（如 Warp、Occupancy），会明确写“不能硬套”，而不是换一个词继续讲。
 
 ## 版本与口径
 

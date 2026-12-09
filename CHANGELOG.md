@@ -26,7 +26,7 @@
 - 新增“来源审计”一节：官方可核对的项、发布会/媒体转述项、社区整理项、未公开项分开列。
 - 明确 310 的 2 核、310P 的 8 核来自社区/架构介绍，不是华为产品页；310P 产品页的“8 core”是 CPU 核，不是 AI Core。910B 各 SKU 算力与 L2 标为社区整理；950/960/970/980 标为发布会/媒体转述。
 
-## 2026-12-08：对照 gpu-glossary 扩写
+## 2026-12-08：扩写 24 篇并统一体例
 
 - 新增 24 篇词条：AIC/AIV、Fixpipe、存储层次、分形格式、NPU SoC、HCCS；算子、Kernel、Tiling、流水线、双缓冲、数据搬运、同步；Runtime、Driver、ATC、msprof、PyTorch NPU；算术强度、带宽受限、算力受限、延迟隐藏、访存连续性、性能瓶颈。
 - 内容页从 21 篇扩到 45 篇，四章比例从 15/2/3/1 调整为 21/9/8/7。
@@ -63,5 +63,5 @@
 - 增加 `LICENSE`（MIT）、`.gitignore`、`.readthedocs.yaml`、GitHub Actions。
 - `requirements.txt` 钉死 `sphinx==7.4.7`，避免 myst-parser 与 Sphinx 版本漂移。
 - `make check` 用 `-W --keep-going` 严格构建；当前 0 warning。
-- 删除 `build/` 与 vendored 的 `gpu-glossary-zh/` 引用副本；上游项目改为链接引用。
+- 删除 `build/` 与 vendored 的外部参考副本；参考资料不再随仓库分发。
 - 修正 `custom.css` 的 `max-width: 60%`，宽表格允许换行。

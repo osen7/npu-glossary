@@ -7,7 +7,7 @@
 
 面向华为昇腾（Ascend）NPU 的中文术语词典。目标是把芯片架构、片上存储、软件栈和性能优化放进同一套超文本里：每个术语有定义、有数据通路、有可核对的数字出处。
 
-> 这不是 GPU 术语的中译。Warp、Tensor Core、Occupancy 这类概念在 910B 上没有一一对应物，本词典会明确写“不能硬套”，而不是换一个词继续讲。
+> 本词典按昇腾自身的概念树组织。Warp、Tensor Core、Occupancy 这类 GPU 概念在 910B 上没有一一对应物，涉及时会明确写“不能硬套”，而不是换一个词继续讲。
 
 ## 为什么做这个
 
@@ -96,4 +96,4 @@ npu-glossary/
 
 本项目采用 [MIT License](LICENSE)。
 
-结构与写作风格参考了 [gpu-glossary](https://github.com/modal-labs/gpu-glossary) 和 [gpu-glossary-zh](https://github.com/miter6/gpu-glossary-zh)（MIT）。事实来源以华为 CANN 文档、昇腾产品页和华为全联接大会公开材料为主，详见各页“参考”与 [芯片规格总表](source/npu-glossary/specs.md) 的来源列。
+事实来源以华为 CANN 文档、昇腾产品页和华为全联接大会公开材料为主，详见各页“参考”与 [芯片规格总表](source/npu-glossary/specs.md) 的来源列。
