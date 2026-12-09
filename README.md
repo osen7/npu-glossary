@@ -1,9 +1,11 @@
 # 昇腾 NPU 术语词典
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-69%20entries-2f6f9f)](source/index.rst)
+[![Docs](https://img.shields.io/badge/docs-69%20entries-2f6f9f)](https://osen7.github.io/npu-glossary/)
 [![Sphinx](https://img.shields.io/badge/Sphinx-7.4-8a2be2)](https://www.sphinx-doc.org/)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab)](https://www.python.org/)
+
+**在线阅读：<https://osen7.github.io/npu-glossary/>**
 
 面向华为昇腾（Ascend）NPU 的中文术语词典。目标是把芯片架构、片上存储、软件栈和性能优化放进同一套超文本里：每个术语有定义、有数据通路、有可核对的数字出处。
 
