@@ -24,8 +24,8 @@
   <rect x="55" y="215" width="170" height="55" class="m"/><text x="140" y="240" text-anchor="middle" class="t">L1 Buffer</text><text x="140" y="258" text-anchor="middle" class="s">1 MB</text>
   <rect x="255" y="215" width="180" height="55" class="u"/><text x="345" y="240" text-anchor="middle" class="t">Unified Buffer</text><text x="345" y="258" text-anchor="middle" class="s">256 KB</text>
   <path d="M225 242 L255 242" class="e"/><text x="230" y="234" class="s">MTE1</text>
-  <path d="M140 185 L140 215" class="e"/><text x="148" y="204" class="s">L1→L0</text>
-  <path d="M345 185 L345 215" class="e"/>
+  <path d="M140 215 L140 185" class="e"/><text x="148" y="204" class="s">L1→Cube</text>
+  <path d="M345 215 L345 185" class="e"/>
   <text x="55" y="315" class="s">Cube 与 Vector 在同一核内，L1 与 UB 由 MTE1 互通；</text>
   <text x="55" y="338" class="s">跨单元交付不经过 GM。</text>
   <text x="55" y="375" class="t" font-weight="600">典型规模：32 个同构 AI Core</text>
@@ -54,7 +54,7 @@
   <rect x="600" y="315" width="270" height="55" class="m"/>
   <text x="735" y="340" text-anchor="middle" class="t">L2 Buffer（全芯片共享）</text>
   <text x="735" y="358" text-anchor="middle" class="s">910B 192 MB，缓存 GM</text>
-  <path d="M615 275 L615 315" class="e"/><path d="M842 275 L842 315" class="e"/>
+  <path d="M615 315 L615 275" class="e"/><path d="M842 315 L842 275" class="e"/>
   <text x="520" y="400" class="s">跨核交付：AIC 结果经 Fixpipe 落 GM，AIV 再用 MTE2 搬入 UB；</text>
   <text x="520" y="423" class="s">这条往返通常命中 L2，不是核内直连。</text>
   <text x="520" y="458" class="s">block_dim 按 kernel 类型配：纯 Vector 用 AIV 数、纯 Cube 用 AIC 数、融合用组合数。</text>

@@ -45,9 +45,9 @@
   <path d="M352 255 L352 285" class="e"/>
   <path d="M147 340 L110 375" class="e"/>
   <path d="M352 340 L235 375" class="e"/>
-  <path d="M165 402 L305 402" class="e"/>
-  <path d="M375 430 L375 465 L352 465 L352 340" class="d"/>
-  <text x="300" y="485" class="s">950：Fixpipe L0C → UB</text>
+  <path d="M110 375 L110 362 L375 362 L375 375" class="e"/>
+  <path d="M420 375 L420 352 L352 352 L352 340" class="d"/>
+  <text x="300" y="365" class="s">Fixpipe → UB</text>
 
   <!-- DT -->
   <rect x="500" y="60" width="470" height="500" fill="#f7f9fc" stroke="#1f4e79" stroke-width="2" rx="10"/>
@@ -78,9 +78,9 @@
   <path d="M845 255 L845 285" class="e"/>
   <path d="M625 340 L582 375" class="e"/>
   <path d="M845 340 L712 375" class="e"/>
-  <path d="M640 402 L785 402" class="e"/>
-  <path d="M860 430 L860 465 L845 465 L845 340" class="d"/>
-  <text x="780" y="485" class="s">950：Fixpipe L0C → UB</text>
+  <path d="M582 375 L582 362 L860 362 L860 375" class="e"/>
+  <path d="M900 375 L900 352 L845 352 L845 340" class="d"/>
+  <text x="800" y="365" class="s">Fixpipe → UB</text>
 
   <text x="30" y="580" class="s">910B 的 Fixpipe 出口是 GM/L1；L0C → UB 是 950 起新增的通路。容量/带宽未公开的项不填数字。</text>
 </svg>

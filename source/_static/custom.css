@@ -11,3 +11,13 @@
 code {
     font-size: 90%;
 }
+
+/* 宽参数表在 1100px 内容区里容易挤成多行，略微缩小表格字号并收紧内边距。 */
+.wy-table-responsive table {
+    font-size: 0.86rem;
+}
+
+.wy-table-responsive table th,
+.wy-table-responsive table td {
+    padding: 0.35em 0.5em;
+}
