@@ -73,3 +73,8 @@ inQue.FreeTensor(yLocal);
 - [分形格式 (ND/NZ)](/npu-glossary/device-hardware/fractal-format)
 - [统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer)
 - [Ascend C](/npu-glossary/device-software/ascend-c)
+
+## 参考
+
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>
+- 华为 CANN《存储单元》（MTE 1/2/3、UB/L1/L0 的分工）：<https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/cannkit-storage-unit>

@@ -69,3 +69,8 @@ extern "C" __global__ __aicore__ void mixed_kernel(GM_ADDR x, GM_ADDR y)
 - [L2 缓冲区](/npu-glossary/device-hardware/l2-buffer)
 - [Fixpipe 流水](/npu-glossary/device-hardware/fixpipe)
 - [芯片规格总表](/npu-glossary/specs)
+
+## 参考
+
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

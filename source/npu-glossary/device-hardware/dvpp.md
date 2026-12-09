@@ -53,3 +53,8 @@ DVPP（Digital Vision Pre-Processing，数字视觉预处理）是昇腾 310/310
 - [AI CPU](/npu-glossary/device-hardware/ai-cpu)
 - [AscendCL](/npu-glossary/host-software/ascendcl)
 - [CANN](/npu-glossary/host-software/cann)
+
+## 参考
+
+- Atlas 300I Pro 产品页（310P，140 TOPS / 70 TFLOPS / 24 GB）：<https://www.hiascend.com/hardware/accelerator-card?tag=300I-Pro>
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

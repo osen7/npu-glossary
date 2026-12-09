@@ -95,3 +95,8 @@ extern "C" __global__ __aicore__ void copy_kernel(
 - [MTE 搬运引擎](/npu-glossary/device-hardware/mte)
 - [Roofline 模型](/npu-glossary/perf/roofline-model)
 - [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)
+
+## 参考
+
+- 昇腾 910 架构白皮书（32 核、256 TFLOPS、HBM2 1.2 TB/s）：<https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf>
+- Atlas 800T A2 产品页（910B 整机与 8 卡 Fullmesh 互联）：<https://www.hiascend.com/hardware/ai-server?tag=900A2>

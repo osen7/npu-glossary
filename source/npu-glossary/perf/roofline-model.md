@@ -85,3 +85,8 @@ print(roofline(137e9, 134e6, 414, 1.6))
 - [L2 Buffer](/npu-glossary/device-hardware/l2-buffer)
 - [AI Core 架构演进](/npu-glossary/device-hardware/ai-core-evolution)
 - [芯片规格总表](/npu-glossary/specs)
+
+## 参考
+
+- 昇腾 910 架构白皮书（32 核、256 TFLOPS、HBM2 1.2 TB/s）：<https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf>
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

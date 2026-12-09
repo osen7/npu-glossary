@@ -48,3 +48,7 @@ SIMD（Single Instruction, Multiple Data）是一条指令处理一整块数据�
 - [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)
 - [Ascend C](/npu-glossary/device-software/ascend-c)
 - [Tiling 分块](/npu-glossary/device-software/tiling)
+
+## 参考
+
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

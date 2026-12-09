@@ -44,3 +44,8 @@ AI CPU 是昇腾 SoC 内部的一组通用 CPU 核（昇腾 310 上是 8 个 Cor
 - [Scalar 计算单元](/npu-glossary/device-hardware/scalar-unit)
 - [CANN](/npu-glossary/host-software/cann)
 - [AscendCL](/npu-glossary/host-software/ascendcl)
+
+## 参考
+
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>
+- 昇腾 310 产品页（渠道设备，22/16 TOPS 与 LPDDR4X 规格）：<https://www.hiascend.com/poweredbyascend/hardware/anqing>

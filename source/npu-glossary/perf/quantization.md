@@ -47,3 +47,7 @@
 - [ATC 模型转换](/npu-glossary/host-software/atc)
 - [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)
 - [芯片规格总表](/npu-glossary/specs)
+
+## 参考
+
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

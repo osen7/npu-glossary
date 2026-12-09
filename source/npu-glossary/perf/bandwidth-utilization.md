@@ -49,3 +49,8 @@
 - [Roofline 模型](/npu-glossary/perf/roofline-model)
 - [msprof](/npu-glossary/host-software/msprof)
 - [HBM 高带宽内存](/npu-glossary/device-hardware/hbm)
+
+## 参考
+
+- CANN《性能调优工具用户指南》（msprof 采集与指标口径）：<https://www.hiascend.com/document/detail/zh/canncommercial/850/devaids/Profiling/atlasprofiling_16_0001.html>
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>

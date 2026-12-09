@@ -132,3 +132,8 @@ mm.IterateAll(cGm);
 - [MTE 搬运引擎](/npu-glossary/device-hardware/mte)
 - [CANN](/npu-glossary/host-software/cann)
 - [TBE 算子开发](/npu-glossary/device-software/tbe)
+
+## 参考
+
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>

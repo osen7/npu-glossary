@@ -47,3 +47,8 @@ L2 对程序员基本透明，没有“申请 L2”的 API；它由硬件自动�
 - [BIU 总线接口单元](/npu-glossary/device-hardware/bus-interface-unit)
 - [AI Core](/npu-glossary/device-hardware/ai-core)
 - [Roofline 模型](/npu-glossary/perf/roofline-model)
+
+## 参考
+
+- 华为 CANN《存储单元》（MTE 1/2/3、UB/L1/L0 的分工）：<https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/cannkit-storage-unit>
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>

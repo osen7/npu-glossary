@@ -126,3 +126,8 @@ extern "C" __global__ __aicore__ void add_kernel(
 - [统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer)
 - [Scalar 计算单元](/npu-glossary/device-hardware/scalar-unit)
 - [Ascend C](/npu-glossary/device-software/ascend-c)
+
+## 参考
+
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

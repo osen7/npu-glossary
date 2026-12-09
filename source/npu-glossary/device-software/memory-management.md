@@ -67,3 +67,8 @@ Matmul 等接口需要一块 GM workspace，host 侧按 tiling 的 `workspaceSiz
 - [双缓冲](/npu-glossary/device-software/double-buffering)
 - [统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer)
 - [Ascend C](/npu-glossary/device-software/ascend-c)
+
+## 参考
+
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>

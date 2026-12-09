@@ -75,3 +75,8 @@ extern "C" __global__ __aicore__ void kernel(GM_ADDR x, GM_ADDR y)
 - [Vector 计算单元](/npu-glossary/device-hardware/vector-unit)
 - [MTE 搬运引擎](/npu-glossary/device-hardware/mte)
 - [AI Core 架构演进](/npu-glossary/device-hardware/ai-core-evolution)
+
+## 参考
+
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>

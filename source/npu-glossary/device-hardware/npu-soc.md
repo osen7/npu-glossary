@@ -70,3 +70,8 @@
 - [BIU 总线接口单元](/npu-glossary/device-hardware/bus-interface-unit)
 - [HCCS 片间互联](/npu-glossary/device-hardware/hccs)
 - [芯片规格总表](/npu-glossary/specs)
+
+## 参考
+
+- 昇腾 310 产品页（渠道设备，22/16 TOPS 与 LPDDR4X 规格）：<https://www.hiascend.com/poweredbyascend/hardware/anqing>
+- 昇腾 910 架构白皮书（32 核、256 TFLOPS、HBM2 1.2 TB/s）：<https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf>

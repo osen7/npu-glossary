@@ -79,3 +79,8 @@ msprof --application="python train.py" --output=./prof_out --sys-hardware=on
 - [HBM 高带宽内存](/npu-glossary/device-hardware/hbm)
 - [MTE 搬运引擎](/npu-glossary/device-hardware/mte)
 - [统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer)
+
+## 参考
+
+- 华为 CANN《存储单元》（MTE 1/2/3、UB/L1/L0 的分工）：<https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/cannkit-storage-unit>
+- CANN 基本架构（UB / L1 / L0 容量与数据通路）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>

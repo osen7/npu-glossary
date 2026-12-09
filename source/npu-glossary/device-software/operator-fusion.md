@@ -43,3 +43,7 @@ Cube 和 Vector 是两条流水。融合后要把 Cube 的结果交给 Vector �
 - [Fixpipe 流水](/npu-glossary/device-hardware/fixpipe)
 - [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)
 - [性能瓶颈分析](/npu-glossary/perf/performance-bottleneck)
+
+## 参考
+
+- 华为 CANN 文档总入口（按版本选择算子开发 / 运行时 / 工具章节）：<https://www.hiascend.com/document>
