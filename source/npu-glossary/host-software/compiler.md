@@ -28,7 +28,7 @@ om 是“某颗芯片 + 某个 CANN 版本”的产物；换 `--soc_version` 或
 ## 和 nvcc 的差异
 
 - `nvcc` 同时处理 host/device 代码；昇腾把模型编译（ATC）和算子编译（bisheng/ccec）分开。
-- CUDA 的 kernel 启动用 `<<<>>>`；Ascend C 也用 `<<<blockDim, l2ctrl, stream>>>`，但背后的运行时、参数打包和 tiling 机制不同。
+- Ascend C 用 `<<<blockDim, l2ctrl, stream>>>` 启动 kernel，背后的运行时、参数打包和 tiling 机制与普通 C++ 函数调用不同。
 - 昇腾多了一层“算子包 + OPP + 算子信息库”的注册流程；不是编译完就能被 GE 找到。
 
 ## 常见编译问题

@@ -24,7 +24,7 @@ torch.npu.synchronize()                # 同步点：测时间时才需要
 print(y.cpu())
 ```
 
-迁移的机械部分很短：`device="cuda"` 换成 `device="npu"`，`.cuda()` 换成 `.npu()`，`torch.cuda.*` 换成 `torch.npu.*`。需要注意 `torch.npu.set_device(0)` 设的是**当前进程的默认卡**：之后省略卡号的 `.to("npu")` 都落到这张卡上，显式写 `npu:1` 仍然能跨卡，但跨卡拷贝要付通信代价。
+迁移的机械部分很短：device 字符串统一换成 `npu`，默认设备调用换成 `.npu()`，设备管理接口用 `torch.npu.*`。需要注意 `torch.npu.set_device(0)` 设的是**当前进程的默认卡**：之后省略卡号的 `.to("npu")` 都落到这张卡上，显式写 `npu:1` 仍然能跨卡，但跨卡拷贝要付通信代价。
 
 机械替换之后，剩下的问题集中在 dtype、张量连续性、动态 shape 和分布式几处，下面按现象归类。
 

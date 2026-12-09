@@ -1,6 +1,6 @@
 # 什么是 CANN？
 
-CANN（Compute Architecture for Neural Networks）是华为昇腾的异构计算软件栈，向上对接 PyTorch、MindSpore、TensorFlow 等框架，向下管理 AI Core/CPU、内存、流和集合通信。可以把它理解为“昇腾版的 CUDA + cuDNN + NCCL + 驱动接口”的组合，但分层和术语不同。
+CANN（Compute Architecture for Neural Networks）是华为昇腾的异构计算软件栈，向上对接 PyTorch、MindSpore、TensorFlow 等框架，向下管理 AI Core/CPU、内存、流和集合通信。它覆盖运行时、算子库、集合通信和驱动接口，但分层和术语与通用加速栈不同。
 
 ## 分层
 
@@ -46,7 +46,7 @@ CANN（Compute Architecture for Neural Networks）是华为昇腾的异构计算
 ## 常见误区
 
 - **CANN 不是驱动**：驱动是更底层的设备管理，CANN 在其上。
-- **AscendCL 不是 CUDA Runtime 的等价物**：对象模型（device/context/stream）相似，但 API 和行为不同。
+- **AscendCL 不是通用 runtime 的等价物**：对象模型（device/context/stream）相似，但 API 和行为不同。
 - **TBE 不是 CANN 的全部**：TBE 只是算子开发的一种方式，CANN 还包括图引擎、运行时、通信库和工具链。
 - **版本必须写清楚**：同一个 API 在 CANN 8.x/9.x 之间可能变化，文档不标版本等于没写。
 

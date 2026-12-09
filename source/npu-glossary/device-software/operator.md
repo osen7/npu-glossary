@@ -37,7 +37,7 @@
 
 图模式下，框架图进入 GE 后先做图优化（常量折叠、算子融合、格式转换、图切分）和内存规划，再把每个 task 交给 Runtime 下发；AI Core 不适合跑的算子（控制密集、动态 shape）落到 AI CPU。自定义算子必须先把原型和算子信息库注册进去，否则 GE 在图编译阶段就报"算子未注册"，没有机会执行 kernel。
 
-单算子模式走 aclnn 接口或 [AscendCL](/npu-glossary/host-software/ascendcl) 的 `aclrtLaunchKernel`，由 host 直接下发，不经过图编译与算子融合，也就没有融合机会（执行仍由 GE 的单算子执行器承载）。tiling 一定在下发前算好：静态 shape 可以在编译期算，动态 shape 只能运行期算，分档是常见折中。GE 内部的任务队列深度、融合策略与调度优先级未公开，不能拿 CUDA Graph 的经验去推。
+单算子模式走 aclnn 接口或 [AscendCL](/npu-glossary/host-software/ascendcl) 的 `aclrtLaunchKernel`，由 host 直接下发，不经过图编译与算子融合，也就没有融合机会（执行仍由 GE 的单算子执行器承载）。tiling 一定在下发前算好：静态 shape 可以在编译期算，动态 shape 只能运行期算，分档是常见折中。GE 内部的任务队列深度、融合策略与调度优先级未公开，不能拿其它图执行框架的经验去推。
 
 ## 相关链接
 

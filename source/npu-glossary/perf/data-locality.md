@@ -9,7 +9,7 @@
 | 时间局部性 | 同一块数据在短时间内被多次使用 | 权重常驻 UB 或 L1、把多次使用挪进同一个 kernel | 每用一次就回 HBM 读一次 |
 | 空间局部性 | 相邻地址的数据被同一次搬运覆盖 | 连续大块 `DataCopy`、相邻核处理相邻[分块 (Tiling)](/npu-glossary/device-software/tiling)、按分形搬运 | 一次只搬几十字节，事务多、有效字节占比低 |
 
-[L2 Buffer](/npu-glossary/device-hardware/l2-buffer) 是唯一由硬件自动缓存的层级；[L1 Buffer](/npu-glossary/device-hardware/l1-buffer)、[统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer)、[L0 Buffer](/npu-glossary/device-hardware/l0-buffer) 都没有自动替换策略，放什么、什么时候覆盖，全由你的 `DataCopy` 与 `FreeTensor` 决定（层次关系见 [NPU 存储层次](/npu-glossary/device-hardware/memory-hierarchy)）。所以时间局部性在昇腾上不是“等缓存命中”，而是“主动把数据留住”：把权重搬进 UB 就一次不换，把中间结果留在片上就不落 GM。这里有个容量前提：910B 单核 UB 只有 192 KB、L1 512 KB（见[芯片规格总表](/npu-glossary/specs)），整份权重放得下才谈得上“常驻”；放不下就按 `baseK`/`baseN` 分块，复用退化为 L2 命中，或靠增大 batch 摊薄每次搬入的成本。这也是与 GPU 最容易搞混的地方——GPU 的 L1 有硬件替换，写错了只是慢；昇腾的 UB 里没搬进来的数据，根本不在那儿。
+[L2 Buffer](/npu-glossary/device-hardware/l2-buffer) 是唯一由硬件自动缓存的层级；[L1 Buffer](/npu-glossary/device-hardware/l1-buffer)、[统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer)、[L0 Buffer](/npu-glossary/device-hardware/l0-buffer) 都没有自动替换策略，放什么、什么时候覆盖，全由你的 `DataCopy` 与 `FreeTensor` 决定（层次关系见 [NPU 存储层次](/npu-glossary/device-hardware/memory-hierarchy)）。所以时间局部性在昇腾上不是“等缓存命中”，而是“主动把数据留住”：把权重搬进 UB 就一次不换，把中间结果留在片上就不落 GM。这里有个容量前提：910B 单核 UB 只有 192 KB、L1 512 KB（见[芯片规格总表](/npu-glossary/specs)），整份权重放得下才谈得上“常驻”；放不下就按 `baseK`/`baseN` 分块，复用退化为 L2 命中，或靠增大 batch 摊薄每次搬入的成本。所以关键不是“等缓存命中”，而是“主动把数据留住”：UB 里没搬进来的数据，根本不在那儿。
 
 ## 权重复用与 tile 相邻
 
@@ -55,7 +55,7 @@ wQue.FreeTensor(wKeep);
 
 192 MB 听起来很大——比 910A 的 32 MB 大 6 倍——但它有三个硬边界：全芯片共享、被所有核的读写流一起挤占、容量固定且不可申请。910B 的 HBM 是 32/64 GB 量级（口径见[芯片规格总表](/npu-glossary/specs)），64 GB 就是 192 MB 的三百多倍；工作集一换，L2 只能留住“最近用过的那一段”，命中率随之下降。判断不能靠猜：msprof 加 `--sys-hardware=on` 看 HBM 实际读写字节，再加 `--ai-core=on --aic-metrics=PipeUtilization` 看 MTE2/MTE3 的忙碌度（见 [msprof](/npu-glossary/host-software/msprof)）；HBM 流量接近张量大小、搬运流水又贴着峰值，就说明复用没有发生。
 
-也不要把它类比成 GPU 的 shared memory。shared memory 是块内线程共享、由程序员在 kernel 里分配的 scratchpad，按 block 划分；L2 是硬件自动缓存，没有“申请 L2”的 API，也没有“每个 block 分到多少 L2”这种配额。昇腾上真正对应 scratchpad 的是 UB：单核私有、必须显式 `DataCopy` 搬入、910B 上 192 KB，比 L2 小三个数量级。把这两个数字混着用，tiling 一定算错。
+L2 是硬件自动缓存，没有“申请 L2”的 API，也没有“每个核分到多少 L2”这种配额；不要把 L2 当成可申请的 scratchpad。昇腾上真正的 scratchpad 是 UB：单核私有、必须显式 `DataCopy` 搬入、910B 上 192 KB，比 L2 小三个数量级。把这两个数字混着用，tiling 一定算错。
 
 换到 950 要重新认识这份缓存：950 的 L2 容量未公开，公开资料只提到 HBM 带宽（950PR 1.6 TB/s、950DT 4 TB/s）与访存粒度从 512 B 细化到 128 B（见 [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)）。按 192 MB 调好的核间切分不能直接搬过去，得按实测的 L2 命中率重排。
 

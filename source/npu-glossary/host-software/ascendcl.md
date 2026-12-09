@@ -60,11 +60,11 @@ aclFinalize();
 4. **避免 D2H 回读**：训练/推理循环里不要每步把 loss/输出拷回主机。
 5. **测量**：用 msprof 看 stream 利用率、H2D/D2H 带宽、kernel 间隔。
 
-## 与 CUDA Runtime 的差异
+## 与通用设备 Runtime 的差异
 
-- 对象模型相似（device/context/stream/event），但 API 名称、错误码、内存类型不同。
-- AscendCL 的模型加载（om）是昇腾特有的一层；CUDA 没有对应的“离线模型”概念。
-- 昇腾的 kernel 启动接口和参数打包方式与 CUDA `<<<>>>` 不同，不能照搬。
+- 对象模型都是 device/context/stream/event，但 API 名称、错误码、内存类型不同。
+- AscendCL 的模型加载（om）是昇腾特有的一层，通用 runtime 通常没有对应的“离线模型”概念。
+- kernel 启动接口和参数打包方式与通用 C++ 调用不同，不能照搬。
 
 ## 950 系列
 

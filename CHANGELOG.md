@@ -48,7 +48,7 @@
 - **910C**：标注为双 die、公开报道口径，不再写成确定参数。
 - **API**：删除 `barrier(PIPE_*)`、`LoadL0A`、`StoreL0C`、`SparseMatMul`、`aclrtGetMTEVersion`、`--mte-version` 等不存在的接口，改用 `DataCopy`、`LoadData`、`Matmul`、`Fixpipe`、`PipeBarrier`、`SetFlag/WaitFlag`。
 - **虚构数据**：删除没有测试环境的“ResNet-50 实测性能”表和“MTE4 推测”。
-- **2:4 稀疏**：删除把 NVIDIA 概念安到昇腾 MTE 上的内容。
+- **2:4 稀疏**：删除把外部平台概念安到昇腾 MTE 上的内容。
 
 ### 新增
 

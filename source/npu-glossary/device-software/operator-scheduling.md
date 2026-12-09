@@ -80,7 +80,7 @@ aclrtSynchronizeStream(commStream);
 
 ## 未公开的边界
 
-- **GE 内部**：公开文档只给出部分图优化开关与融合开关配置，pass 的内部顺序、融合阈值、task 队列深度与调度优先级没有公开。可以确定的是它做图优化与 task 划分；CUDA Graph 的 node 与 stream priority 在这里没有逐项对应，“队列有几级”推不出来。
+- **GE 内部**：公开文档只给出部分图优化开关与融合开关配置，pass 的内部顺序、融合阈值、task 队列深度与调度优先级没有公开。可以确定的是它做图优化与 task 划分；其它图执行框架的 node 与 stream priority 经验在这里没有逐项对应，“队列有几级”推不出来。
 - **950 的切分预算**：AI Core 数量、每核算力、UB 与 L0 容量未公开，910B 的 tiling 和核数不能直接搬过去。
 - **互联细节**：单条 HCCS link 的速率未公开，公开的只有芯片/整机口径的片间互联带宽。
 - **怎么验证**：用 [msprof](/npu-glossary/host-software/msprof) 的 timeline 看 kernel 间隔、多流并发和通信窗口，比按文档推更可靠。

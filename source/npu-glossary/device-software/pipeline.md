@@ -53,7 +53,7 @@ Cube 路径可以照同一套理解：MTE2 把块搬进 L1，MTE1 再往 L0 递�
 1. **先把 `InitBuffer` 的 num 设为 2**，让下一块搬入压在当前块计算上；代价是 UB 预算减半，见[双缓冲 (Double Buffering)](/npu-glossary/device-software/double-buffering)。
 2. **给 CopyOut 单独一个输出队列**，让 MTE3 与下一轮 MTE2 并行；搬入和搬出不抢同一条流水。
 3. **把块调到容量上限附近**：块大则固定开销摊薄，但要给双缓冲和尾块留余量，约束见[分块 (Tiling)](/npu-glossary/device-software/tiling)。
-4. **用 msprof 定位**：看 MTE2/MTE3/Vector/Cube 各自的忙碌与等待，确认哪条流水在等。910B 的纯 SIMD 模式没有靠多 warp 切换掩盖延迟的机制，气泡只能靠 buffer 和排布消掉；950 起有 SIMT，那是另一套线程语义（见 [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)）。
+4. **用 msprof 定位**：看 MTE2/MTE3/Vector/Cube 各自的忙碌与等待，确认哪条流水在等。910B 的纯 SIMD 模式没有靠多线程束切换掩盖延迟的机制，气泡只能靠 buffer 和排布消掉；950 起有 SIMT，那是另一套线程语义（见 [Ascend 950 系列](/npu-glossary/device-hardware/ascend-950)）。
 
 ## 相关链接
 

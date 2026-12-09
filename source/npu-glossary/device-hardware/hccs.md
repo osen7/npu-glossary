@@ -1,6 +1,6 @@
 # 什么是 HCCS 片间互联？
 
-HCCS（Huawei Cache Coherence System，华为缓存一致性系统）是昇腾节点内 CPU 与 NPU、以及 NPU 卡之间的高速缓存一致性互联，作用类似 GPU 的 NVLink。节点内的集合通信、参数同步优先走它，跨节点落到 RoCE，主机侧控制与小数据走 PCIe；其上的集合通信由 [HCCL](/npu-glossary/host-software/hccl) 负责，芯片内部接片上网络的是 [BIU](/npu-glossary/device-hardware/bus-interface-unit)，不是 HCCS。
+HCCS（Huawei Cache Coherence System，华为缓存一致性系统）是昇腾节点内 CPU 与 NPU、以及 NPU 卡之间的高速缓存一致性互联。节点内的集合通信、参数同步优先走它，跨节点落到 RoCE，主机侧控制与小数据走 PCIe；其上的集合通信由 [HCCL](/npu-glossary/host-software/hccl) 负责，芯片内部接片上网络的是 [BIU](/npu-glossary/device-hardware/bus-interface-unit)，不是 HCCS。
 
 ## 三种链路的分工
 

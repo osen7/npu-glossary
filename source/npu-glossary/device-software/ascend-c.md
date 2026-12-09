@@ -16,7 +16,7 @@ PyTorch / MindSpore / TensorFlow
            AI Core
 ```
 
-Ascend C 不是“更底层的 CUDA”，也不是脚本语言；它就是 C++ 加上一组 Ascend C API、编译属性和内存空间标记。
+Ascend C 不是脚本语言，也不是通用并行编程语言的移植；它就是 C++ 加上一组 Ascend C API、编译属性和内存空间标记。
 
 ## 最小 kernel 结构
 

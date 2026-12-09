@@ -35,10 +35,10 @@ msprof --application="python3 run.py --epochs 1" --output=./prof_out
 |---|---|---|---|
 | 定位 | CANN 自带，时间轴与硬件指标一起采 | 单 kernel 计数器 | 全局时间轴 |
 | 采集入口 | `--application` 拉起整个进程 | 可 attach 到已运行进程 | 可 attach 到已运行进程 |
-| 指标体系 | 按昇腾流水划分：Cube / Vector / MTE / Fixpipe | SM 内的指令与访存计数器 | 主机与设备的活动区间 |
+| 指标体系 | 按昇腾流水划分：Cube / Vector / MTE / Fixpipe | 指令与访存计数器 | 主机与设备的活动区间 |
 | 结论能否照搬 | — | 不能，计数器语义不同 | 不能，流水划分不同 |
 
-差异的根子在流水划分。GPU 的一个 SM 里，warp 调度、Tensor Core、访存单元处在同一套执行模型下，占用率是一个能横向比较的比值；昇腾的 Cube、Vector、[MTE](/npu-glossary/device-hardware/mte) 是并列的独立流水，各自有忙碌与等待，没有单一的“利用率”能概括。举个例子：一个矩阵乘在 GPU 上看到 SM 利用率 80%，说明算得比较满；同样规模的矩阵乘在 910B 上，若 MTE2 搬入没跟上，Cube 拿到数据时才满负荷、其余时间在等，此时该改的是数据搬运与双缓冲，而不是去调线程块数量。
+差异的根子在流水划分。昇腾的 Cube、Vector、[MTE](/npu-glossary/device-hardware/mte) 是并列的独立流水，各自有忙碌与等待，没有单一的“利用率”能概括。举个例子：一个矩阵乘在 910B 上，若 MTE2 搬入没跟上，Cube 拿到数据时才满负荷、其余时间在等；此时该改的是数据搬运与双缓冲，而不是去调核数。
 
 ## 相关链接
 

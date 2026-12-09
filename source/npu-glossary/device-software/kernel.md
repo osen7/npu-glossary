@@ -18,13 +18,13 @@ extern "C" __global__ __aicore__ void add_kernel(
 | 返回值 `void` | 核函数不返回值 | 返回值被忽略，结果要写回 GM |
 | `GM_ADDR` | GM 上的地址（`__gm__ uint8_t*`） | 用 `GlobalTensor` 做形参，host 侧无法打包 |
 
-`GM_ADDR` 只是一个地址，不是张量。核内第一件事是用 `GlobalTensor::SetGlobalBuffer((__gm__ half*)x, len)` 把地址包成带类型的视图，之后才能用 `DataCopy` 和下标访问。host 的指针不能直接解引用，device 也不认识 host 的虚拟地址——这条边界与 CUDA 一致，但昇腾的参数表里通常还多一个 tiling 指针。
+`GM_ADDR` 只是一个地址，不是张量。核内第一件事是用 `GlobalTensor::SetGlobalBuffer((__gm__ half*)x, len)` 把地址包成带类型的视图，之后才能用 `DataCopy` 和下标访问。host 的指针不能直接解引用，device 也不认识 host 的虚拟地址——这条边界是 host/device 分离的通用约束，但昇腾的参数表里通常还多一个 tiling 指针。
 
 标量参数按值传也很常见：`add_kernel(GM_ADDR x, GM_ADDR y, GM_ADDR z, uint32_t total)` 把长度这类小整数直接放进参数表，省掉一次 GM 读取；写法与约束见 [Ascend C](/npu-glossary/device-software/ascend-c)。参数顺序由 host 侧的打包顺序决定，两边必须逐位对齐：kernel 里漏掉一个参数不会在编译期报错，只会读到错误的地址。
 
 ## 核内怎么分工
 
-`blockDim`（文档里也写作 `block_dim`）表示这次启动用几个核，每个核用 `GetBlockIdx()` 取编号、`GetBlockNum()` 取总数。910B 上核内没有线程，一个核就是一条 Cube/Vector/MTE 流水，切分只能按核做，不存在 `threadIdx`：
+`blockDim`（文档里也写作 `block_dim`）表示这次启动用几个核，每个核用 `GetBlockIdx()` 取编号、`GetBlockNum()` 取总数。910B 上核内没有线程，一个核就是一条 Cube/Vector/MTE 流水，切分只能按核做，不存在逐线程索引：
 
 ```cpp
 uint32_t perCore = total / GetBlockNum();

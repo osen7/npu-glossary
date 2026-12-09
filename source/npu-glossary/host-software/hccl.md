@@ -1,6 +1,6 @@
 # 什么是 HCCL 集合通信？
 
-HCCL（Huawei Collective Communication Library）是昇腾的多卡/多机集合通信库，作用类似 NVIDIA NCCL：提供 AllReduce、AllGather、ReduceScatter、Broadcast、AlltoAll 等集合操作，把多张卡/多台机器连成一个逻辑计算单元。
+HCCL（Huawei Collective Communication Library）是昇腾的多卡/多机集合通信库，提供 AllReduce、AllGather、ReduceScatter、Broadcast、AlltoAll 等集合操作，把多张卡/多台机器连成一个逻辑计算单元。
 
 ## 支持的集合操作
 

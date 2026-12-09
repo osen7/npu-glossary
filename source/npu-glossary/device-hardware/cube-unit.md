@@ -71,17 +71,6 @@ extern "C" __global__ __aicore__ void matmul_kernel(
 - **双缓冲**：`Matmul` 会根据 tiling 自动做 L1/L0 的 ping-pong；手写流水时才需要自己开两块 buffer。
 - **搬运与计算重叠**：把 K 维切块，让 MTE2 搬下一块的同时 Cube 算当前块。
 
-## 与 GPU Tensor Core 的差异
-
-| | Cube | Tensor Core |
-|---|---|---|
-| 基本粒度 | 16×16×16 分形 | warp 级 MMA（16×8×16 等） |
-| 片上存储 | L0A/L0B/L0C 显式管理 | 寄存器/共享内存，编译器管理 |
-| 编程 | Ascend C `Matmul` | CUDA/PTX |
-| 低精度 | FP16/BF16/INT8；950 起 FP8/FP4 | FP16/BF16/FP8/FP4（按代） |
-
-两者都是矩阵加速单元，但存储层次和编程模型不同，不能直接套用 CUDA 的优化经验。
-
 ## 950 系列
 
 950PR/DT 在 Cube 侧新增 FP8、MXFP8、HiF8、MXFP4、HiF4 等低精度格式，整芯片 FP8 算力 1 PFLOPS、FP4 2 PFLOPS；AI Core 数量、Cube 分形尺寸和每核算力未公开。

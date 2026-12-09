@@ -13,7 +13,7 @@ CANN Runtime 是 [CANN](/npu-glossary/host-software/cann) 里位于 AscendCL 与
 | event | 流内/流间同步点 | `aclrtCreateEvent`、`aclrtRecordEvent`、`aclrtStreamWaitEvent` |
 | memory | device 内存 | `aclrtMalloc`、`aclrtMemcpy`、`aclrtFree` |
 
-对象模型和 CUDA Runtime 相似，但具体语义要按 CANN 的文档来：`aclrtMalloc` 必须显式给出页策略（`ACL_MEM_MALLOC_HUGE_FIRST` 优先大页，`ACL_MEM_MALLOC_HUGE_ONLY` 只接受大页，`ACL_MEM_MALLOC_NORMAL_ONLY` 只用普通页），没有“默认就行”的写法；设备的上下文也要显式建立，不能假定第一次调用会自动开好。
+对象模型是 device/context/stream/event，但具体语义要按 CANN 的文档来：`aclrtMalloc` 必须显式给出页策略（`ACL_MEM_MALLOC_HUGE_FIRST` 优先大页，`ACL_MEM_MALLOC_HUGE_ONLY` 只接受大页，`ACL_MEM_MALLOC_NORMAL_ONLY` 只用普通页），没有“默认就行”的写法；设备的上下文也要显式建立，不能假定第一次调用会自动开好。
 
 910B 单卡 HBM2e 容量按 SKU 为 64 GB（B1/B2/B3）或 32 GB（B4），见 [芯片规格总表](/npu-glossary/specs)。模型权重、KV cache、算子 workspace 都从这块 device 内存里分。Runtime 不区分这些用途，它只管地址与容量；区分用途的是框架和算子，所以“显存不够”的锅通常在分配策略，而不在 Runtime 这一层。
 

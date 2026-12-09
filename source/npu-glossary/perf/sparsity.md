@@ -14,7 +14,7 @@
 
 非结构化剪枝在研究中可做到 90% 量级的稀疏度（Deep Compression 一类流程），但位置随机、访存不连续，稠密硬件读进来的仍是整块数据，带宽没省；工程上以精度回归后的实际稀疏度为准。结构化把零聚成整块，kernel 才能干脆不对这一块发 [Cube](/npu-glossary/device-hardware/cube-unit) 矩阵乘指令；代价是同稀疏度下精度更差——块越大，一起被剪掉的非零值越多，也越依赖 fine-tune。
 
-半结构化是折中。NVIDIA 从 Ampere 起为稀疏 Tensor Core 定义了 2:4 模式（每 4 个连续元素保留 2 个非零），并以此给出“稀疏算力翻倍”的口径：它限定为 2:4（50%）这一种模式、相对同精度稠密算力 2×，是那套硬件与库的定义。**昇腾公开资料里没有对应的统一 2:4 稀疏指令**，也没有公开的“稀疏算力”档位（截至 2026-12 为未公开），把 2:4 的倍数套到 910B 或 950 上会算错。950 的 FP8 1 PFLOPS / FP4 2 PFLOPS 是精度口径，与稀疏无关（发布会口径，见[芯片规格总表](/npu-glossary/specs)）。
+半结构化是折中。N:M 模式（每 M 个连续元素保留 N 个非零）需要硬件或库提供按组跳零的指令。**昇腾公开资料里没有对应的统一 N:M 稀疏指令**，也没有公开的“稀疏算力”档位（截至 2026-12 为未公开）；把外部平台的 2:4 倍数套到 910B 或 950 上会算错。950 的 FP8 1 PFLOPS / FP4 2 PFLOPS 是精度口径，与稀疏无关（发布会口径，见[芯片规格总表](/npu-glossary/specs)）。
 
 ## 稀疏存储格式
 
@@ -114,5 +114,4 @@ extern "C" __global__ __aicore__ void mask_apply(
 
 - 华为 CANN 文档（按版本核对 Ascend C 接口清单与算子支持范围）：<https://www.hiascend.com/document>
 - CANN 基本架构（UB 192 KB / L1 512 KB / L0C 128 KB，910B 口径）：<https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md>
-- NVIDIA Technical Blog《Structured Sparsity in the NVIDIA Ampere Architecture》（2:4 稀疏 Tensor Core 与相对同精度稠密的 2× 口径）：<https://developer.nvidia.com/blog/structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines/>
 - Han 等《Deep Compression》（ICLR 2016，剪枝到 90% 量级稀疏度的代表工作）：<https://arxiv.org/abs/1510.00149>

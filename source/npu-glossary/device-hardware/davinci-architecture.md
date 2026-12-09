@@ -49,7 +49,7 @@
 | UB | 256 KB | 192 KB | 单个 AI Core 的 Vector/Scalar |
 | L0A / L0B / L0C | 64 KB / 64 KB / 256 KB | 64 KB / 64 KB / 128 KB | 单个 Cube |
 
-这些存储都靠程序员显式搬运，没有 GPU 那种“自动缓存到 shared memory”的机制；好处是延迟可预测，代价是要自己写 tiling 和双缓冲。详见 [L1 Buffer](/npu-glossary/device-hardware/l1-buffer)、[统一缓冲区](/npu-glossary/device-hardware/unified-buffer) 和 [MTE](/npu-glossary/device-hardware/mte)。
+这些存储都靠程序员显式搬运，没有自动缓存到片上 scratchpad 的机制；好处是延迟可预测，代价是要自己写 tiling 和双缓冲。详见 [L1 Buffer](/npu-glossary/device-hardware/l1-buffer)、[统一缓冲区](/npu-glossary/device-hardware/unified-buffer) 和 [MTE](/npu-glossary/device-hardware/mte)。
 
 ## 代际
 
