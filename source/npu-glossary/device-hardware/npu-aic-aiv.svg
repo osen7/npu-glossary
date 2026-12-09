@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-label="910A 耦合架构与 910B AIC/AIV 分离架构">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+    <style>
+      .t{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#222}
+      .s{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#555}
+      .h{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:18px;font-weight:600;fill:#1f2937}
+      .c{fill:#cfe2f3;stroke:#1f4e79;stroke-width:1.6;rx:6}
+      .m{fill:#fff2cc;stroke:#bf9000;stroke-width:1.6;rx:6}
+      .u{fill:#d0e0e3;stroke:#0b5394;stroke-width:1.6;rx:6}
+      .e{stroke:#444;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .d{stroke:#b45f06;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1000" height="600" fill="#fff"/>
+  <text x="28" y="32" class="h">910A 耦合架构 vs 910B AIC/AIV 分离架构</text>
+
+  <!-- 910A -->
+  <rect x="30" y="65" width="430" height="420" fill="#f7f9fc" stroke="#1f4e79" stroke-width="2" rx="10"/>
+  <text x="50" y="92" class="t" font-weight="600">910A：一个 AI Core</text>
+  <rect x="55" y="115" width="120" height="60" class="c"/><text x="115" y="143" text-anchor="middle" class="t">Cube</text><text x="115" y="162" text-anchor="middle" class="s">16×16×16</text>
+  <rect x="195" y="115" width="120" height="60" class="c"/><text x="255" y="143" text-anchor="middle" class="t">Vector</text><text x="255" y="162" text-anchor="middle" class="s">SIMD</text>
+  <rect x="335" y="115" width="100" height="60" class="c"/><text x="385" y="143" text-anchor="middle" class="t">Scalar</text>
+  <rect x="55" y="215" width="170" height="55" class="m"/><text x="140" y="240" text-anchor="middle" class="t">L1 Buffer</text><text x="140" y="258" text-anchor="middle" class="s">1 MB</text>
+  <rect x="255" y="215" width="180" height="55" class="u"/><text x="345" y="240" text-anchor="middle" class="t">Unified Buffer</text><text x="345" y="258" text-anchor="middle" class="s">256 KB</text>
+  <path d="M225 242 L255 242" class="e"/><text x="230" y="234" class="s">MTE1</text>
+  <path d="M140 185 L140 215" class="e"/><text x="148" y="204" class="s">L1→L0</text>
+  <path d="M345 185 L345 215" class="e"/>
+  <text x="55" y="315" class="s">Cube 与 Vector 在同一核内，L1 与 UB 由 MTE1 互通；</text>
+  <text x="55" y="338" class="s">跨单元交付不经过 GM。</text>
+  <text x="55" y="375" class="t" font-weight="600">典型规模：32 个同构 AI Core</text>
+  <text x="55" y="399" class="s">910A：256 TFLOPS FP16，L2 32 MB</text>
+
+  <!-- 910B -->
+  <rect x="500" y="65" width="470" height="420" fill="#f7f9fc" stroke="#1f4e79" stroke-width="2" rx="10"/>
+  <text x="520" y="92" class="t" font-weight="600">910B：AIC 与 AIV 分离</text>
+  <rect x="520" y="110" width="190" height="165" fill="#eaf2fb" stroke="#1f4e79" stroke-width="1.4" rx="8"/>
+  <text x="615" y="132" text-anchor="middle" class="t" font-weight="600">AIC（Cube 核）</text>
+  <rect x="540" y="145" width="70" height="45" class="c"/><text x="575" y="172" text-anchor="middle" class="t">Cube</text>
+  <rect x="625" y="145" width="65" height="45" class="c"/><text x="657" y="172" text-anchor="middle" class="t">Scalar</text>
+  <rect x="540" y="200" width="150" height="30" class="m"/><text x="615" y="220" text-anchor="middle" class="s">L1 512 KB</text>
+  <rect x="540" y="238" width="150" height="30" class="m"/><text x="615" y="258" text-anchor="middle" class="s">L0A/B/C 64/64/128 KB</text>
+
+  <rect x="735" y="110" width="215" height="165" fill="#eef7f0" stroke="#38761d" stroke-width="1.4" rx="8"/>
+  <text x="842" y="132" text-anchor="middle" class="t" font-weight="600">AIV（Vector 核）</text>
+  <rect x="755" y="145" width="80" height="45" class="c"/><text x="795" y="172" text-anchor="middle" class="t">Vector</text>
+  <rect x="850" y="145" width="75" height="45" class="c"/><text x="887" y="172" text-anchor="middle" class="t">Scalar</text>
+  <rect x="755" y="200" width="170" height="30" class="u"/><text x="840" y="220" text-anchor="middle" class="s">UB 192 KB</text>
+  <rect x="755" y="238" width="170" height="30" class="u"/><text x="840" y="258" text-anchor="middle" class="s">无 L0</text>
+
+  <text x="720" y="180" class="s">无直连</text>
+  <path d="M710 170 L735 200" class="d"/>
+
+  <rect x="600" y="315" width="270" height="55" class="m"/>
+  <text x="735" y="340" text-anchor="middle" class="t">L2 Buffer（全芯片共享）</text>
+  <text x="735" y="358" text-anchor="middle" class="s">910B 192 MB，缓存 GM</text>
+  <path d="M615 275 L615 315" class="e"/><path d="M842 275 L842 315" class="e"/>
+  <text x="520" y="400" class="s">跨核交付：AIC 结果经 Fixpipe 落 GM，AIV 再用 MTE2 搬入 UB；</text>
+  <text x="520" y="423" class="s">这条往返通常命中 L2，不是核内直连。</text>
+  <text x="520" y="458" class="s">block_dim 按 kernel 类型配：纯 Vector 用 AIV 数、纯 Cube 用 AIC 数、融合用组合数。</text>
+</svg>

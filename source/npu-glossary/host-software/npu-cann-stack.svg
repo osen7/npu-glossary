@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="CANN 软件栈分层">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+    <style>
+      .t{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#222}
+      .s{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#555}
+      .h{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:18px;font-weight:600;fill:#1f2937}
+      .b{fill:#eef4fb;stroke:#1f4e79;stroke-width:1.6;rx:8}
+      .g{fill:#eef7f0;stroke:#38761d;stroke-width:1.4;rx:8}
+      .y{fill:#fff2cc;stroke:#bf9000;stroke-width:1.4;rx:8}
+      .e{stroke:#444;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="960" height="560" fill="#fff"/>
+  <text x="28" y="32" class="h">CANN 软件栈：从框架到设备</text>
+
+  <rect x="70" y="60" width="520" height="55" class="b"/>
+  <text x="330" y="84" text-anchor="middle" class="t">框架：PyTorch / MindSpore / 推理服务</text>
+  <text x="330" y="103" text-anchor="middle" class="s">模型、训练循环、推理请求</text>
+
+  <rect x="70" y="140" width="520" height="55" class="b"/>
+  <text x="330" y="164" text-anchor="middle" class="t">GE / 算子库 / ATB</text>
+  <text x="330" y="183" text-anchor="middle" class="s">图编译、融合、算子选择、内存规划</text>
+
+  <rect x="70" y="220" width="520" height="55" class="b"/>
+  <text x="330" y="244" text-anchor="middle" class="t">AscendCL（aclrt / aclmdl / aclnn）</text>
+  <text x="330" y="263" text-anchor="middle" class="s">device、context、stream、event、内存、模型、单算子</text>
+
+  <rect x="70" y="300" width="520" height="55" class="b"/>
+  <text x="330" y="324" text-anchor="middle" class="t">Runtime</text>
+  <text x="330" y="343" text-anchor="middle" class="s">stream / event / task 队列、内存池、异步下发</text>
+
+  <rect x="70" y="380" width="520" height="55" class="g"/>
+  <text x="330" y="404" text-anchor="middle" class="t">Driver / Firmware</text>
+  <text x="330" y="423" text-anchor="middle" class="s">设备枚举、内存映射、中断、固件</text>
+
+  <rect x="70" y="460" width="520" height="55" class="y"/>
+  <text x="330" y="484" text-anchor="middle" class="t">昇腾 NPU：310 / 910B / 910C / 950</text>
+  <text x="330" y="503" text-anchor="middle" class="s">AI Core + AI CPU + L2/HBM + HCCS/UnifiedBus</text>
+
+  <path d="M330 115 L330 140" class="e"/><path d="M330 195 L330 220" class="e"/>
+  <path d="M330 275 L330 300" class="e"/><path d="M330 355 L330 380" class="e"/>
+  <path d="M330 435 L330 460" class="e"/>
+
+  <rect x="640" y="60" width="280" height="55" class="g"/>
+  <text x="780" y="84" text-anchor="middle" class="t">ATC</text>
+  <text x="780" y="103" text-anchor="middle" class="s">模型 → .om</text>
+  <rect x="640" y="135" width="280" height="55" class="g"/>
+  <text x="780" y="159" text-anchor="middle" class="t">编译器 bisheng / ccec</text>
+  <text x="780" y="178" text-anchor="middle" class="s">Ascend C / TBE → 算子包</text>
+  <rect x="640" y="210" width="280" height="55" class="g"/>
+  <text x="780" y="234" text-anchor="middle" class="t">HCCL</text>
+  <text x="780" y="253" text-anchor="middle" class="s">AllReduce / AllGather / ReduceScatter</text>
+  <rect x="640" y="285" width="280" height="55" class="g"/>
+  <text x="780" y="309" text-anchor="middle" class="t">msprof / msnpureport</text>
+  <text x="780" y="328" text-anchor="middle" class="s">timeline、流水指标、device 日志</text>
+  <rect x="640" y="360" width="280" height="55" class="g"/>
+  <text x="780" y="384" text-anchor="middle" class="t">算子库 / AMCT</text>
+  <text x="780" y="403" text-anchor="middle" class="s">NN / BLAS / ATB / 量化</text>
+
+  <text x="640" y="445" class="s">工具与库不改变分层：</text>
+  <text x="640" y="465" class="s">ATC 产出 om，编译器产出算子包，</text>
+  <text x="640" y="485" class="s">HCCL/msprof 在运行时协作。</text>
+</svg>

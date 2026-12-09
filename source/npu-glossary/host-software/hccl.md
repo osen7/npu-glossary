@@ -33,6 +33,10 @@ HcclCommDestroy(comm);
 
 这是骨架：实际工程要处理 rootInfo 的交换（共享文件/环境变量/管理面）、stream 同步、错误码和多通信域。`HcclAllReduce` 是异步的，结果要在 stream 上同步后才能读。
 
+![HCCL 多机拓扑](npu-hccl-topology.svg)
+
+> 节点内 HCCS Fullmesh，节点间 RoCE；rank、MASTER_ADDR/PORT、rank table 与数据面分开看。
+
 ## 通信拓扑
 
 - **HCCS**：昇腾卡间高速互联，优先用于节点内。

@@ -2,6 +2,10 @@
 
 CANN（Compute Architecture for Neural Networks）是华为昇腾的异构计算软件栈，向上对接 PyTorch、MindSpore、TensorFlow 等框架，向下管理 AI Core/CPU、内存、流和集合通信。它覆盖运行时、算子库、集合通信和驱动接口，但分层和术语与通用加速栈不同。
 
+![CANN 软件栈](npu-cann-stack.svg)
+
+> 从框架到设备的六层，以及 ATC、编译器、HCCL、msprof、算子库/AMCT 的位置。
+
 ## 分层
 
 ```text

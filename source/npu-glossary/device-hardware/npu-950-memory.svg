@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-label="Ascend 950PR 与 950DT 的内存子系统与 Fixpipe 通路">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+    <style>
+      .t{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#222}
+      .s{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#555}
+      .h{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:18px;font-weight:600;fill:#1f2937}
+      .m{fill:#fff2cc;stroke:#bf9000;stroke-width:1.6;rx:6}
+      .hbm{fill:#fce5cd;stroke:#b45f06;stroke-width:1.6;rx:6}
+      .c{fill:#cfe2f3;stroke:#1f4e79;stroke-width:1.6;rx:6}
+      .u{fill:#d0e0e3;stroke:#0b5394;stroke-width:1.6;rx:6}
+      .e{stroke:#444;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .d{stroke:#b45f06;stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1000" height="600" fill="#fff"/>
+  <text x="28" y="32" class="h">950PR / 950DT 内存子系统与 Fixpipe 通路</text>
+
+  <!-- PR -->
+  <rect x="30" y="60" width="440" height="500" fill="#f7f9fc" stroke="#1f4e79" stroke-width="2" rx="10"/>
+  <text x="50" y="88" class="t" font-weight="600">950PR：Prefill / 推荐</text>
+  <rect x="55" y="105" width="390" height="70" class="hbm"/>
+  <text x="250" y="132" text-anchor="middle" class="t">HiBL 1.0（自研 HBM）</text>
+  <text x="250" y="154" text-anchor="middle" class="s">128 GB / 1.6 TB/s</text>
+  <rect x="55" y="200" width="390" height="55" class="m"/>
+  <text x="250" y="224" text-anchor="middle" class="t">L2 Buffer</text>
+  <text x="250" y="242" text-anchor="middle" class="s">容量未公开</text>
+  <rect x="55" y="285" width="185" height="55" class="m"/>
+  <text x="147" y="309" text-anchor="middle" class="t">L1 Buffer</text>
+  <text x="147" y="327" text-anchor="middle" class="s">容量未公开</text>
+  <rect x="260" y="285" width="185" height="55" class="u"/>
+  <text x="352" y="309" text-anchor="middle" class="t">Unified Buffer</text>
+  <text x="352" y="327" text-anchor="middle" class="s">容量未公开</text>
+  <rect x="55" y="375" width="110" height="55" class="c"/>
+  <text x="110" y="399" text-anchor="middle" class="t">Cube</text>
+  <text x="110" y="417" text-anchor="middle" class="s">FP8/FP4</text>
+  <rect x="180" y="375" width="110" height="55" class="c"/>
+  <text x="235" y="399" text-anchor="middle" class="t">Vector</text>
+  <text x="235" y="417" text-anchor="middle" class="s">SIMD/SIMT</text>
+  <rect x="305" y="375" width="140" height="55" class="m"/>
+  <text x="375" y="399" text-anchor="middle" class="t">L0C</text>
+  <text x="375" y="417" text-anchor="middle" class="s">容量未公开</text>
+  <path d="M250 175 L250 200" class="e"/>
+  <path d="M147 255 L147 285" class="e"/>
+  <path d="M352 255 L352 285" class="e"/>
+  <path d="M147 340 L110 375" class="e"/>
+  <path d="M352 340 L235 375" class="e"/>
+  <path d="M165 402 L305 402" class="e"/>
+  <path d="M375 430 L375 465 L352 465 L352 340" class="d"/>
+  <text x="300" y="485" class="s">950：Fixpipe L0C → UB</text>
+
+  <!-- DT -->
+  <rect x="500" y="60" width="470" height="500" fill="#f7f9fc" stroke="#1f4e79" stroke-width="2" rx="10"/>
+  <text x="520" y="88" class="t" font-weight="600">950DT：Decode / 训练</text>
+  <rect x="525" y="105" width="420" height="70" class="hbm"/>
+  <text x="735" y="132" text-anchor="middle" class="t">HiZQ 2.0（自研 HBM）</text>
+  <text x="735" y="154" text-anchor="middle" class="s">144 GB / 4 TB/s</text>
+  <rect x="525" y="200" width="420" height="55" class="m"/>
+  <text x="735" y="224" text-anchor="middle" class="t">L2 Buffer</text>
+  <text x="735" y="242" text-anchor="middle" class="s">容量未公开</text>
+  <rect x="525" y="285" width="200" height="55" class="m"/>
+  <text x="625" y="309" text-anchor="middle" class="t">L1 Buffer</text>
+  <text x="625" y="327" text-anchor="middle" class="s">容量未公开</text>
+  <rect x="745" y="285" width="200" height="55" class="u"/>
+  <text x="845" y="309" text-anchor="middle" class="t">Unified Buffer</text>
+  <text x="845" y="327" text-anchor="middle" class="s">容量未公开</text>
+  <rect x="525" y="375" width="115" height="55" class="c"/>
+  <text x="582" y="399" text-anchor="middle" class="t">Cube</text>
+  <text x="582" y="417" text-anchor="middle" class="s">FP8/FP4</text>
+  <rect x="655" y="375" width="115" height="55" class="c"/>
+  <text x="712" y="399" text-anchor="middle" class="t">Vector</text>
+  <text x="712" y="417" text-anchor="middle" class="s">SIMD/SIMT</text>
+  <rect x="785" y="375" width="150" height="55" class="m"/>
+  <text x="860" y="399" text-anchor="middle" class="t">L0C</text>
+  <text x="860" y="417" text-anchor="middle" class="s">容量未公开</text>
+  <path d="M735 175 L735 200" class="e"/>
+  <path d="M625 255 L625 285" class="e"/>
+  <path d="M845 255 L845 285" class="e"/>
+  <path d="M625 340 L582 375" class="e"/>
+  <path d="M845 340 L712 375" class="e"/>
+  <path d="M640 402 L785 402" class="e"/>
+  <path d="M860 430 L860 465 L845 465 L845 340" class="d"/>
+  <text x="780" y="485" class="s">950：Fixpipe L0C → UB</text>
+
+  <text x="30" y="580" class="s">910B 的 Fixpipe 出口是 GM/L1；L0C → UB 是 950 起新增的通路。容量/带宽未公开的项不填数字。</text>
+</svg>

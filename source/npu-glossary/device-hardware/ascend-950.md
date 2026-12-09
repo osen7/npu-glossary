@@ -17,6 +17,10 @@ Ascend 950 是华为 2025 年 9 月公布、2026 年开始落地的下一代 AI 
 
 **不要把 950PR 和 950DT 的内存写反**：PR 是 128 GB / 1.6 TB/s，DT 是 144 GB / 4 TB/s。中文报道里这两组数字经常被互换。
 
+![950PR / 950DT 内存子系统与 Fixpipe](npu-950-memory.svg)
+
+> 950PR 是 HiBL 1.0 / 128 GB / 1.6 TB/s，950DT 是 HiZQ 2.0 / 144 GB / 4 TB/s；L0C → UB 是 950 起新增的 Fixpipe 通路。
+
 ## 新特性
 
 ### 1. FP8 / FP4 与自研格式

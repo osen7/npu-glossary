@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-label="多机多卡 HCCS 与 RoCE 拓扑">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+    <style>
+      .t{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#222}
+      .s{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#555}
+      .h{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:18px;font-weight:600;fill:#1f2937}
+      .n{fill:#eef4fb;stroke:#1f4e79;stroke-width:2;rx:10}
+      .d{fill:#cfe2f3;stroke:#1f4e79;stroke-width:1.2;rx:4}
+      .r{fill:#fce5cd;stroke:#b45f06;stroke-width:1.2;rx:4}
+      .e{stroke:#444;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .x{stroke:#b45f06;stroke-width:2;fill:none;stroke-dasharray:7 5}
+    </style>
+  </defs>
+  <rect width="1000" height="520" fill="#fff"/>
+  <text x="28" y="32" class="h">多机多卡：节点内 HCCS、节点间 RoCE</text>
+
+  <rect x="30" y="65" width="390" height="330" class="n"/>
+  <text x="50" y="92" class="t" font-weight="600">节点 0（8 卡）</text>
+  <g>
+    <rect x="55" y="110" width="70" height="45" class="d"/><text x="90" y="138" text-anchor="middle" class="s">NPU0</text>
+    <rect x="140" y="110" width="70" height="45" class="d"/><text x="175" y="138" text-anchor="middle" class="s">NPU1</text>
+    <rect x="225" y="110" width="70" height="45" class="d"/><text x="260" y="138" text-anchor="middle" class="s">NPU2</text>
+    <rect x="310" y="110" width="70" height="45" class="d"/><text x="345" y="138" text-anchor="middle" class="s">NPU3</text>
+    <rect x="55" y="170" width="70" height="45" class="d"/><text x="90" y="198" text-anchor="middle" class="s">NPU4</text>
+    <rect x="140" y="170" width="70" height="45" class="d"/><text x="175" y="198" text-anchor="middle" class="s">NPU5</text>
+    <rect x="225" y="170" width="70" height="45" class="d"/><text x="260" y="198" text-anchor="middle" class="s">NPU6</text>
+    <rect x="310" y="170" width="70" height="45" class="d"/><text x="345" y="198" text-anchor="middle" class="s">NPU7</text>
+  </g>
+  <rect x="55" y="245" width="325" height="50" class="r"/>
+  <text x="217" y="269" text-anchor="middle" class="t">HCCS Fullmesh（节点内）</text>
+  <text x="217" y="287" text-anchor="middle" class="s">910B 整机 392 GB/s；950DT 整机 784 GB/s</text>
+  <path d="M90 215 L90 245" class="e"/><path d="M175 215 L175 245" class="e"/>
+  <path d="M260 215 L260 245" class="e"/><path d="M345 215 L345 245" class="e"/>
+  <text x="55" y="330" class="s">rank 0–7：每张卡一个进程</text>
+  <text x="55" y="352" class="s">device_ip 见 rank table / hccn.conf</text>
+  <text x="55" y="374" class="s">节点内优先 HCCS，不落 RoCE</text>
+
+  <rect x="580" y="65" width="390" height="330" class="n"/>
+  <text x="600" y="92" class="t" font-weight="600">节点 1（8 卡）</text>
+  <g>
+    <rect x="605" y="110" width="70" height="45" class="d"/><text x="640" y="138" text-anchor="middle" class="s">NPU8</text>
+    <rect x="690" y="110" width="70" height="45" class="d"/><text x="725" y="138" text-anchor="middle" class="s">NPU9</text>
+    <rect x="775" y="110" width="70" height="45" class="d"/><text x="810" y="138" text-anchor="middle" class="s">NPU10</text>
+    <rect x="860" y="110" width="70" height="45" class="d"/><text x="895" y="138" text-anchor="middle" class="s">NPU11</text>
+    <rect x="605" y="170" width="70" height="45" class="d"/><text x="640" y="198" text-anchor="middle" class="s">NPU12</text>
+    <rect x="690" y="170" width="70" height="45" class="d"/><text x="725" y="198" text-anchor="middle" class="s">NPU13</text>
+    <rect x="775" y="170" width="70" height="45" class="d"/><text x="810" y="198" text-anchor="middle" class="s">NPU14</text>
+    <rect x="860" y="170" width="70" height="45" class="d"/><text x="895" y="198" text-anchor="middle" class="s">NPU15</text>
+  </g>
+  <rect x="605" y="245" width="325" height="50" class="r"/>
+  <text x="767" y="269" text-anchor="middle" class="t">HCCS Fullmesh（节点内）</text>
+  <text x="767" y="287" text-anchor="middle" class="s">同上，节点内聚合</text>
+  <path d="M640 215 L640 245" class="e"/><path d="M725 215 L725 245" class="e"/>
+  <path d="M810 215 L810 245" class="e"/><path d="M895 215 L895 245" class="e"/>
+  <text x="605" y="330" class="s">rank 8–15：跨节点 global rank</text>
+  <text x="605" y="352" class="s">MASTER_ADDR/PORT 只负责建链握手</text>
+  <text x="605" y="374" class="s">数据面走 RoCE，需无损网络</text>
+
+  <path d="M420 275 L580 275" class="e"/>
+  <text x="500" y="262" text-anchor="middle" class="t">RoCE</text>
+  <text x="500" y="295" text-anchor="middle" class="s">跨机 AllReduce</text>
+  <text x="500" y="314" text-anchor="middle" class="s">200GE / 400GE</text>
+
+  <text x="30" y="435" class="s">口径：910B 整机 8 卡 Fullmesh 双向 392 GB/s；950DT 整机 784 GB/s；950 芯片级片间互联 2 TB/s 是另一层，不要混用。</text>
+  <text x="30" y="460" class="s">排障顺序：rank/world_size → MASTER_ADDR/PORT 与 rank table → RoCE/防火墙 → HCCL 超时 → device 健康 → 日志。</text>
+  <text x="30" y="485" class="s">调大 HCCL_CONNECT_TIMEOUT / HCCL_EXEC_TIMEOUT 只缓解“慢”，不修复“断”。</text>
+</svg>

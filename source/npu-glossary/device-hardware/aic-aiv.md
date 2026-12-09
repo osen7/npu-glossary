@@ -2,6 +2,10 @@
 
 AIC（Cube 核）与 AIV（Vector 核）是 910B 起昇腾把矩阵计算和向量计算拆到两类独立 [AI Core](/npu-glossary/device-hardware/ai-core) 上的部署方式：AIC 只保留 [Cube 计算单元](/npu-glossary/device-hardware/cube-unit) 一条计算通路，AIV 只保留 [Vector 计算单元](/npu-glossary/device-hardware/vector-unit) 一条，两者没有直连数据通道，中间数据落到 GM，由 [L2](/npu-glossary/device-hardware/l2-buffer) 缓存吸收往返。
 
+![910A 与 910B 的架构差异](npu-aic-aiv.svg)
+
+> 910A 的 Cube/Vector 在同一核内；910B 拆成 AIC/AIV，跨核交付经 GM/L2。
+
 ## 从耦合到分离
 
 910A 的一个 AI Core 里同时有 Cube、Vector、Scalar 三类单元，L1 与 [统一缓冲区 (UB)](/npu-glossary/device-hardware/unified-buffer) 都在同一个核内，[MTE1](/npu-glossary/device-hardware/mte) 可以在 L1 和 UB 之间倒手——这是**耦合架构**。910B 把两类计算拆成两类核，各自只留自己需要的存储：
