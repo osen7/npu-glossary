@@ -14,6 +14,7 @@
    Tiling 分块 <tiling.md>
    内存管理 <memory-management.md>
    张量 (Tensor) <tensor.md>
+   张量视图 <tensor-views.md>
    流水线 (Pipeline) <pipeline.md>
    双缓冲 (Double Buffering) <double-buffering.md>
    数据搬运 (Data Copy) <data-copy.md>

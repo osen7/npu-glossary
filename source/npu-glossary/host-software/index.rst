@@ -8,6 +8,7 @@
    :caption: 目录
 
    CANN <cann.md>
+   CANN 版本矩阵 <cann-version-matrix.md>
    AscendCL <ascendcl.md>
    HCCL 集合通信 <hccl.md>
    Runtime <runtime.md>
