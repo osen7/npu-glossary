@@ -1,8 +1,8 @@
 # Configuration file for the Sphinx documentation builder.
 
 project = "昇腾 NPU 术语词典"
-copyright = "2026, aosun4"
-author = "aosun4"
+copyright = "2026, aosun"
+author = "aosun"
 
 extensions = ["myst_parser"]
 
