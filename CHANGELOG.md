@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-09：QA 修正
+
+- 修正 AIC/AIV 图的方向箭头（L1→Cube、UB→Vector、L2→AIC/AIV）与 950 图的 Cube→L0C 路由、Fixpipe 标注位置。
+- 修正 `tensor-views` 的 `ReinterpretCast` 为成员函数用法，并注明 `GetValue/SetValue` 只在 UB 位置可用。
+- 规格表型号改用短名（310/910B1/950PR…），来源标签收紧；CSS 略缩表格字号与内边距。
+- 分形格式的导航名改为 Zz/Zn/Nz。
+
 ## 2026-12-09：补 4 张架构图
 
 - 新增：910A 耦合 vs 910B AIC/AIV、950PR/950DT 内存与 Fixpipe、CANN 软件栈、HCCL 多机拓扑。

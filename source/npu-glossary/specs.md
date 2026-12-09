@@ -18,14 +18,14 @@
 
 | 型号 | 定位 | AI Core | FP16 | INT8 | 内存 | 带宽 | 功耗 | 来源 |
 |---|---|---:|---:|---:|---|---:|---:|---|
-| Ascend 310 | 边缘推理 | 2† | 8–11 TFLOPS | 16–22 TOPS | 8 GB LPDDR4X | 51.2 GB/s | 约 8–10 W | [官方（算力/内存）](https://www.hiascend.com/poweredbyascend/hardware/anqing)；[社区整理（2 核）](https://www.eet-china.com/mp/a224814.html) |
-| Ascend 310P | 边缘/服务器推理 | 8 | 70 TFLOPS | 140 TOPS | 24 GB LPDDR4X | 204.8 GB/s | 72 W | [官方（算力/内存）](https://www.hiascend.com/hardware/accelerator-card?tag=300I-Pro)；[社区整理（8 核）](http://hywwsmart.com/index.php?id=1882) |
-| Ascend 910A | 云端训练 | 32 | 256 TFLOPS | 512 TOPS | 32 GB HBM2 | 1.2 TB/s | 310 W | [官方](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf) |
-| Ascend 910B1 | 云端训练 | 24§ | 414 TFLOPS | 828 TOPS | 64 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区整理](https://github.com/hicann/shmem/blob/master/.agents/skills/shmem-ops-design/references/hardware-architecture.md) |
-| Ascend 910B2 | 云端训练 | 24 | 376 TFLOPS | 752 TOPS | 64 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区整理](https://github.com/hicann/shmem/blob/master/.agents/skills/shmem-ops-design/references/hardware-architecture.md) |
-| Ascend 910B3 | 云端训练 | 20 | 313 TFLOPS‡ | 626 TOPS | 64 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区整理](https://gitee.com/mindspore/akg/pulls/1189.diff) |
-| Ascend 910B4 | 推理 | 20 | 280 TFLOPS | 560 TOPS | 32 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区整理](https://gitee.com/mindspore/akg/pulls/1189.diff) |
-| Ascend 910C | 训练/推理 | 40–48（双 die）* | 约 800 TFLOPS* | 约 1600 TOPS* | 128 GB HBM* | 3.2 TB/s* | 未公开 | [公开报道](https://www.eet-china.com/mp/a439808.html) |
+| 310 | 边缘推理 | 2† | 8–11 TFLOPS | 16–22 TOPS | 8 GB LPDDR4X | 51.2 GB/s | 约 8–10 W | [官方](https://www.hiascend.com/poweredbyascend/hardware/anqing)；[社区](https://www.eet-china.com/mp/a224814.html) |
+| 310P | 边缘/服务器推理 | 8 | 70 TFLOPS | 140 TOPS | 24 GB LPDDR4X | 204.8 GB/s | 72 W | [官方](https://www.hiascend.com/hardware/accelerator-card?tag=300I-Pro)；[社区](http://hywwsmart.com/index.php?id=1882) |
+| 910A | 云端训练 | 32 | 256 TFLOPS | 512 TOPS | 32 GB HBM2 | 1.2 TB/s | 310 W | [官方](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf) |
+| 910B1 | 云端训练 | 24§ | 414 TFLOPS | 828 TOPS | 64 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区](https://github.com/hicann/shmem/blob/master/.agents/skills/shmem-ops-design/references/hardware-architecture.md) |
+| 910B2 | 云端训练 | 24 | 376 TFLOPS | 752 TOPS | 64 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区](https://github.com/hicann/shmem/blob/master/.agents/skills/shmem-ops-design/references/hardware-architecture.md) |
+| 910B3 | 云端训练 | 20 | 313 TFLOPS‡ | 626 TOPS | 64 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区](https://gitee.com/mindspore/akg/pulls/1189.diff) |
+| 910B4 | 推理 | 20 | 280 TFLOPS | 560 TOPS | 32 GB HBM2e | 1.6 TB/s | 约 310–350 W | [社区](https://gitee.com/mindspore/akg/pulls/1189.diff) |
+| 910C | 训练/推理 | 40–48（双 die）* | 约 800 TFLOPS* | 约 1600 TOPS* | 128 GB HBM* | 3.2 TB/s* | 未公开 | [报道](https://www.eet-china.com/mp/a439808.html) |
 
 † 310 的 AI Core 数量在不同资料中记为 1–2；算力也分 22/16/8 TOPS、11/8/4 TFLOPS 多档 SKU，表中给的是常见上限。
 § 910B1 的 AIC 数量有 24/25 两种公开说法；本表取 24。
@@ -36,12 +36,12 @@
 
 | 型号 | 时间 | 定位 | FP8 | FP4 | 内存 | 带宽 | 互联 | 来源 |
 |---|---|---:|---:|---:|---|---:|---:|---|
-| Ascend 950PR | 2026 Q1 发布，2026-04 量产 | 推理 Prefill、推荐 | 1 PFLOPS | 2 PFLOPS | 128 GB HiBL 1.0 | 1.6 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html) |
-| Ascend 950DT | 原计划 2026 Q4；报道称 2026-08 上线华为云 | 推理 Decode、训练 | 1 PFLOPS¶ | 2 PFLOPS | 144 GB HiZQ 2.0 | 4 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html) / [上线报道](https://ai.zol.com.cn/1195/11955311.html) |
-| Ascend 960DT | 2027 Q1 | 训练/推理 | 2 PFLOPS | 4 PFLOPS | 288 GB | 9.6 TB/s | 2.2 TB/s | [发布会](https://www.icsmart.cn/142126/) |
-| Ascend 960PR | 2027 Q3 | 推理 | 2 PFLOPS | 8 PFLOPS | 192 GB | 2.4 TB/s | 2.2 TB/s | [发布会](https://www.icsmart.cn/142126/) |
-| Ascend 970 | 2028 | 训练/推理 | 3.6 PFLOPS | 14 PFLOPS | 288 GB | 14.4 TB/s | 4.4 TB/s | [发布会](https://www.icsmart.cn/142126/) |
-| Ascend 980 | 2029（规划） | 未公开 | 7.2 PFLOPS | 28 PFLOPS | 384 GB | 未公开 | 未公开 | [发布会](https://www.icsmart.cn/142126/) |
+| 950PR | 2026 Q1 发布，2026-04 量产 | 推理 Prefill、推荐 | 1 PFLOPS | 2 PFLOPS | 128 GB HiBL 1.0 | 1.6 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html) |
+| 950DT | 原计划 2026 Q4；报道称 2026-08 上线华为云 | 推理 Decode、训练 | 1 PFLOPS¶ | 2 PFLOPS | 144 GB HiZQ 2.0 | 4 TB/s | 2 TB/s | [发布会](https://zhidx.com/p/504914.html)+[报道](https://ai.zol.com.cn/1195/11955311.html) |
+| 960DT | 2027 Q1 | 训练/推理 | 2 PFLOPS | 4 PFLOPS | 288 GB | 9.6 TB/s | 2.2 TB/s | [发布会](https://www.icsmart.cn/142126/) |
+| 960PR | 2027 Q3 | 推理 | 2 PFLOPS | 8 PFLOPS | 192 GB | 2.4 TB/s | 2.2 TB/s | [发布会](https://www.icsmart.cn/142126/) |
+| 970 | 2028 | 训练/推理 | 3.6 PFLOPS | 14 PFLOPS | 288 GB | 14.4 TB/s | 4.4 TB/s | [发布会](https://www.icsmart.cn/142126/) |
+| 980 | 2029（规划） | 未公开 | 7.2 PFLOPS | 28 PFLOPS | 384 GB | 未公开 | 未公开 | [发布会](https://www.icsmart.cn/142126/) |
 
 ¶ 华为 Atlas 950DT 产品文档给出单颗 FP8 919 TFLOPS（另一档 804），发布会口径 1 PFLOPS 是近似上限；两者不矛盾，但引用时要写清口径。
 
@@ -53,11 +53,11 @@
 
 | 存储 | 910A | 910B | 作用 | 来源 |
 |---|---:|---:|---|---|
-| L2 | 32 MB | 192 MB | 多 AI Core 共享，缓存 GM | 910A [公开资料](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [社区整理](https://github.com/hicann/shmem/blob/master/.agents/skills/shmem-ops-design/references/hardware-architecture.md) |
-| L1 Buffer | 1 MB | 512 KB | Cube 输入中转（GM→L1→L0） | 910A [公开资料](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
-| Unified Buffer (UB) | 256 KB | 192 KB | Vector/Scalar 的输入输出工作区 | 910A [公开资料](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
-| L0A / L0B | 64 KB / 64 KB | 64 KB / 64 KB | Cube 左/右矩阵输入 | 910A [公开资料](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
-| L0C | 256 KB | 128 KB | Cube 结果/累加器 | 910A [公开资料](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
+| L2 | 32 MB | 192 MB | 多 AI Core 共享，缓存 GM | 910A [公开](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [社区](https://github.com/hicann/shmem/blob/master/.agents/skills/shmem-ops-design/references/hardware-architecture.md) |
+| L1 Buffer | 1 MB | 512 KB | Cube 输入中转（GM→L1→L0） | 910A [公开](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
+| Unified Buffer (UB) | 256 KB | 192 KB | Vector/Scalar 的输入输出工作区 | 910A [公开](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
+| L0A / L0B | 64 KB / 64 KB | 64 KB / 64 KB | Cube 左/右矩阵输入 | 910A [公开](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
+| L0C | 256 KB | 128 KB | Cube 结果/累加器 | 910A [公开](https://www-file.huawei.com/admin/asset/v1/pro/view/6ca306adab0a4852bacffce25f5573ec.pdf)；910B [官方](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920beta2/programug/Ascendcopdevg/docs/zh/guide/programming_guide/advanced_programming/hardware_implementation/basic_architecture.md) |
 
 910B 的 UB 192 KB、L1 512 KB、L0C 128 KB 来自 CANN 架构规格（NPU_ARCH 2201）。310 的 L2 为 8 MB（公开资料），310P 未确认；950/960 未公开。**UB 不是 L1**：两者是独立的物理存储，前者服务 Vector/Scalar，后者服务 Cube 的搬运链路。
 
