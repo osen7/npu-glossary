@@ -45,7 +45,7 @@
   <path d="M352 255 L352 285" class="e"/>
   <path d="M147 340 L110 375" class="e"/>
   <path d="M352 340 L235 375" class="e"/>
-  <path d="M110 375 L110 362 L375 362 L375 375" class="e"/>
+  <path d="M110 430 L110 445 L375 445 L375 430" class="e"/>
   <path d="M420 375 L420 352 L352 352 L352 340" class="d"/>
   <text x="300" y="525" class="s">950：Fixpipe L0C → UB</text>
 
@@ -78,7 +78,7 @@
   <path d="M845 255 L845 285" class="e"/>
   <path d="M625 340 L582 375" class="e"/>
   <path d="M845 340 L712 375" class="e"/>
-  <path d="M582 375 L582 362 L860 362 L860 375" class="e"/>
+  <path d="M582 430 L582 445 L860 445 L860 430" class="e"/>
   <path d="M900 375 L900 352 L845 352 L845 340" class="d"/>
   <text x="800" y="525" class="s">950：Fixpipe L0C → UB</text>
 

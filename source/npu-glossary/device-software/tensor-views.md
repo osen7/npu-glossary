@@ -7,8 +7,8 @@
 | 操作 | 典型写法 | 是否拷贝数据 | 说明 |
 |---|---|---|---|
 | 地址偏移 | `x[offset]` | 否 | 作为 `DataCopy` 的源/目的地址使用 |
-| 类型重解释 | `ReinterpretCast<T>(x)` | 否 | 同一段字节按另一种 dtype 读，长度要自己折算 |
-| 标量读写 | `x.GetValue(i)` / `x.SetValue(i, v)` | 否 | 逐元素访问，慢，只适合调试或少量数据 |
+| 类型重解释 | `x.ReinterpretCast<T>()` | 否 | 同一段字节按另一种 dtype 读，长度按字节折算 |
+| 标量读写 | `x.GetValue(i)` / `x.SetValue(i, v)` | 否 | 仅 UB（VECIN/VECCALC/VECOUT）支持；慢，只适合调试或少量数据 |
 | 整块复制 | `DataCopy(dst, src, count)` | 是 | MTE2/MTE3 搬运，按元素个数或字节描述 |
 | 队列申请 | `que.AllocTensor<T>()` | 否 | 从 UB 划一块，返回视图 |
 
@@ -44,7 +44,7 @@ inQue.FreeTensor(y);                              // 归还，之后不能再读
 
 ## 类型重解释的边界
 
-`ReinterpretCast<T>` 只改变“怎么解释这段字节”，不改变字节数和布局：
+`LocalTensor::ReinterpretCast<T>()` 是成员函数，只改变“怎么解释这段字节”，不改变字节数和布局：
 
 - FP16 的 16 个元素是 32 B，重解释成 FP32 只有 8 个元素；长度要按 `字节数 / sizeof(T)` 重算。
 - 对齐要求跟着新类型走：UB 32 B、L1 32 B、L0A/L0B 512 B；不满足时可能搬错或报错。
