@@ -17,6 +17,7 @@
    编译器 <compiler.md>
    量化工具 <quantization-tools.md>
    调试工具 <debugging-tools.md>
+   多机多卡排障 <multi-machine-troubleshooting.md>
    msprof 性能分析 <msprof.md>
    PyTorch NPU <pytorch-npu.md>
    MindSpore <mindspore.md>

@@ -30,5 +30,6 @@
    NPU 存储层次 <memory-hierarchy.md>
    分形格式 (ND/NZ) <fractal-format.md>
    Fixpipe 流水 <fixpipe.md>
+   低精度数据格式 <data-formats.md>
    AI Core 架构演进 <ai-core-evolution.md>
    Ascend 950 系列 <ascend-950.md>

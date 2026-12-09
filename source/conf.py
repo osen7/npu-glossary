@@ -18,6 +18,7 @@ language = "zh_CN"
 html_theme = "sphinx_rtd_theme"
 html_title = "昇腾 NPU 术语词典"
 html_static_path = ["_static"]
+html_extra_path = ["_extra"]
 html_css_files = ["custom.css"]
 html_last_updated_fmt = "%Y-%m-%d"
 html_theme_options = {

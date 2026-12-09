@@ -203,3 +203,15 @@
 
    混合精度训练
       FP16/BF16 前向反向 + FP32 master weights/loss scaling，兼顾吞吐与稳定性。
+
+   低精度数据格式
+      FP16/BF16、FP8、MXFP8/MXFP4 与华为自研 HiF8/HiF4；位宽、范围与 scale 方式决定精度和带宽。
+
+   950 迁移
+      把 910B 算子按 CANN 9.x 重编译、重算 tiling，并处理 SIMD/SIMT、FP8/FP4 与 Fixpipe 通路差异。
+
+   多机多卡排障
+      按 rank/建链、网络、HCCL、设备健康、日志分层定位多机训练故障。
+
+   性能案例
+      用字节账、Roofline 和 msprof 走完一次端到端性能分析；本词典里的数字标为算例，不是实测。

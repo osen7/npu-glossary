@@ -25,3 +25,4 @@
    稀疏化 <sparsity.md>
    混合精度训练 <mixed-precision-training.md>
    性能瓶颈分析 <performance-bottleneck.md>
+   性能分析案例 <performance-case.md>

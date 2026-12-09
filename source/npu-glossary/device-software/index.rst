@@ -20,3 +20,4 @@
    同步 (Synchronization) <synchronization.md>
    算子融合 (Operator Fusion) <operator-fusion.md>
    算子调度 (Operator Scheduling) <operator-scheduling.md>
+   950 算子迁移 <ascend-950-migration.md>

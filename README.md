@@ -1,7 +1,7 @@
 # 昇腾 NPU 术语词典
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-69%20entries-2f6f9f)](https://osen7.github.io/npu-glossary/)
+[![Docs](https://img.shields.io/badge/docs-73%20entries-2f6f9f)](https://osen7.github.io/npu-glossary/)
 [![Sphinx](https://img.shields.io/badge/Sphinx-7.4-8a2be2)](https://www.sphinx-doc.org/)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab)](https://www.python.org/)
 
@@ -22,11 +22,11 @@
 
 | 章节 | 篇数 | 内容 |
 |---|---:|---|
-| [设备硬件](source/npu-glossary/device-hardware/index.rst) | 25 | 达芬奇架构、AI Core / AI CPU / AIC/AIV、Cube / Vector / Scalar / SIMD-SIMT、MTE / Fixpipe、L0 / L1 / L2 / UB、HBM / HiBL-HiZQ、BIU、HCCS / UnifiedBus、SoC、DVPP、分形格式、代际演进 |
-| [设备软件](source/npu-glossary/device-software/index.rst) | 13 | Ascend C、TBE、算子、Kernel、Tiling、内存管理、张量、流水线、双缓冲、数据搬运、同步、算子融合、算子调度 |
-| [主机软件](source/npu-glossary/host-software/index.rst) | 13 | CANN、AscendCL、HCCL、Runtime、Driver、ATC、算子库、编译器、量化工具、调试工具、msprof、PyTorch NPU、MindSpore |
-| [性能](source/npu-glossary/perf/index.rst) | 18 | Roofline、算术强度、带宽/算力受限、访存连续性、延迟隐藏、利用率、量化、访存优化、数据局部性、流水线优化、多核、自动调优、任务调度、稀疏化、混合精度、瓶颈分析 |
-| **合计** | **69** | 另有 [术语表](source/npu-glossary/glossary.rst)、[roadmap](source/npu-glossary/roadmap.md) 与 [变更记录](CHANGELOG.md) |
+| [设备硬件](source/npu-glossary/device-hardware/index.rst) | 26 | 达芬奇架构、AI Core / AI CPU / AIC/AIV、Cube / Vector / Scalar / SIMD-SIMT、MTE / Fixpipe、L0 / L1 / L2 / UB、HBM / HiBL-HiZQ、BIU、HCCS / UnifiedBus、SoC、DVPP、分形格式、低精度数据格式、代际演进 |
+| [设备软件](source/npu-glossary/device-software/index.rst) | 14 | Ascend C、TBE、算子、Kernel、Tiling、内存管理、张量、流水线、双缓冲、数据搬运、同步、算子融合、算子调度、950 迁移 |
+| [主机软件](source/npu-glossary/host-software/index.rst) | 14 | CANN、AscendCL、HCCL、Runtime、Driver、ATC、算子库、编译器、量化工具、调试工具、msprof、PyTorch NPU、MindSpore、多机多卡排障 |
+| [性能](source/npu-glossary/perf/index.rst) | 19 | Roofline、算术强度、带宽/算力受限、访存连续性、延迟隐藏、利用率、量化、访存优化、数据局部性、流水线优化、多核、自动调优、任务调度、稀疏化、混合精度、瓶颈分析、性能案例 |
+| **合计** | **73** | 另有 [术语表](source/npu-glossary/glossary.rst)、[roadmap](source/npu-glossary/roadmap.md) 与 [变更记录](CHANGELOG.md) |
 
 ![昇腾 AI Core 数据通路](source/npu-glossary/device-hardware/npu-ai-core.svg)
 
@@ -55,10 +55,10 @@ npu-glossary/
 │       ├── specs.md            # 芯片规格总表（单一事实来源）
 │       ├── glossary.rst        # 术语表
 │       ├── roadmap.md          # 可选增补
-│       ├── device-hardware/    # 25 篇
-│       ├── device-software/    # 13 篇
-│       ├── host-software/      # 13 篇
-│       └── perf/               # 18 篇
+│       ├── device-hardware/    # 26 篇
+│       ├── device-software/    # 14 篇
+│       ├── host-software/      # 14 篇
+│       └── perf/               # 19 篇
 ├── Makefile
 ├── requirements.txt
 ├── .readthedocs.yaml
